@@ -24,7 +24,7 @@
           </svg>
         </div>
         <div class="logo-text">
-          <h1>English Prep <span class="logo-tag">SourceBased</span></h1>
+          <h1>English Prep <span class="logo-tag">Source-Based</span></h1>
           <p>Lecture Question &amp; Answer Bank</p>
         </div>
       </div>
@@ -324,6 +324,10 @@
               <option value="missed-all">Missed Questions Only</option>
             </optgroup>
           </select>
+          <button type="button" class="btn-instant-toggle" id="instantCheckToggleBtn" onclick="App.toggleInstantCheck()" aria-pressed="false" title="Check answer automatically when an option is clicked">
+            <span class="instant-switch-track"><span class="instant-switch-thumb"></span></span>
+            <span>Instant Check</span>
+          </button>
           <button class="btn-secondary" style="padding: 0.5rem 0.8rem; font-size: 0.85rem;" onclick="App.resetCurrentLecturePractice()" title="Reset progress for this set">
             Reset Set
           </button>

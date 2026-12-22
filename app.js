@@ -9,10 +9,12 @@ const App = (function() {
   const STORAGE_KEY_LAST_LECTURE = 'english_quiz_last_lecture_v1';
   const STORAGE_KEY_EXAM_HISTORY = 'english_quiz_exam_history_v1';
   const STORAGE_KEY_THEME = 'english_quiz_theme_v1';
+  const STORAGE_KEY_INSTANT_CHECK = 'english_quiz_instant_check_v1';
 
   // State
   let state = {
     theme: 'dark',
+    instantCheck: false,
     currentView: 'home',
     practiceLectureId: 'all',
     practiceQuestions: [],
@@ -50,6 +52,7 @@ const App = (function() {
   // ==========================================
   function init() {
     initTheme();
+    initInstantCheck();
     loadProgress();
     bindKeyboardEvents();
     renderHomeStats();
@@ -60,6 +63,47 @@ const App = (function() {
     initPracticeQuestions('after-mid-all');
     initFlashcardQuestions('after-mid-all');
     renderQuickReview();
+  }
+
+  // ==========================================
+  // INSTANT CHECK TOGGLE (OPTIONAL PRACTICE MODE)
+  // ==========================================
+  function initInstantCheck() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_INSTANT_CHECK);
+      state.instantCheck = saved === 'true';
+    } catch (e) {
+      state.instantCheck = false;
+    }
+    applyInstantCheckUI();
+  }
+
+  function toggleInstantCheck() {
+    state.instantCheck = !state.instantCheck;
+    try {
+      localStorage.setItem(STORAGE_KEY_INSTANT_CHECK, String(state.instantCheck));
+    } catch (e) {}
+    applyInstantCheckUI();
+  }
+
+  function applyInstantCheckUI() {
+    const toggleBtn = document.getElementById('instantCheckToggleBtn');
+    if (toggleBtn) {
+      toggleBtn.classList.toggle('active', state.instantCheck);
+      toggleBtn.setAttribute('aria-pressed', state.instantCheck ? 'true' : 'false');
+    }
+
+    const btnCheck = document.getElementById('practiceBtnCheck');
+    if (btnCheck) {
+      const q = state.practiceQuestions[state.practiceCurrentIndex];
+      const isAutoCheckType = q && (
+        q.type === 'multiple-choice' ||
+        q.type === 'choose' ||
+        q.type === 'true-false' ||
+        q.type === 'matching'
+      );
+      btnCheck.style.display = (state.instantCheck && isAutoCheckType) ? 'none' : 'flex';
+    }
   }
 
   // ==========================================
@@ -869,6 +913,7 @@ const App = (function() {
         Check Answer
       `;
     }
+    applyInstantCheckUI();
 
     // If already answered previously, reveal state
     if (prevAnswer && prevAnswer.answered) {
@@ -918,6 +963,9 @@ const App = (function() {
         document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
         btn.classList.add('selected');
         state.practiceSelectedAnswer = opt;
+        if (state.instantCheck) {
+          practiceCheckAnswer();
+        }
       };
 
       list.appendChild(btn);
@@ -1028,6 +1076,10 @@ const App = (function() {
         document.querySelectorAll('#matchLeftList .match-item').forEach(el => el.classList.remove('active-left'));
         
         updateMatchingDisplay(q);
+
+        if (state.instantCheck && q.pairs && Object.keys(state.practiceMatchingPairs).length === q.pairs.length) {
+          practiceCheckAnswer();
+        }
       };
 
       rightList.appendChild(item);
@@ -1857,6 +1909,7 @@ const App = (function() {
   return {
     init,
     toggleTheme,
+    toggleInstantCheck,
     navigateTo,
     startPracticeAll,
     startPracticeLecture,
