@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>English Exam Preparation — Interactive Study Platform</title>
+  <title>English Exam Preparation — Study Platform</title>
   <!-- Google Font: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,34 +18,33 @@
     <div class="header-container">
       <div class="logo-group" onclick="App.navigateTo('home')">
         <div class="logo-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
             <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
           </svg>
         </div>
         <div class="logo-text">
           <h1>English Prep <span class="logo-tag">Source-Based</span></h1>
-          <p>Lecture PowerPoint Exam Question & Answer Bank</p>
+          <p>Lecture Question &amp; Answer Bank</p>
         </div>
       </div>
 
       <nav>
         <ul class="nav-links">
           <li class="nav-item"><button class="active" data-view="home" onclick="App.navigateTo('home')">Home</button></li>
+          <li class="nav-item"><button onclick="App.scrollToAfterMid()">After Mid <span class="badge-new">NEW</span></button></li>
           <li class="nav-item"><button data-view="practice" onclick="App.navigateTo('practice')">Practice</button></li>
           <li class="nav-item"><button data-view="exam" onclick="App.navigateTo('exam')">Exam Mode</button></li>
           <li class="nav-item"><button data-view="flashcards" onclick="App.navigateTo('flashcards')">Flashcards</button></li>
           <li class="nav-item"><button data-view="review" onclick="App.navigateTo('review')">Quick Review</button></li>
-          <li class="nav-item"><button data-view="missed" onclick="App.navigateTo('missed')" style="color:#F87171;">Missed <span class="badge-missed-count" id="navMissedCount">0</span> <span class="badge-new-pulse badge-rose-pulse" style="font-size:0.58rem; padding:0.1rem 0.35rem; margin-left:0.2rem;">NEW</span></button></li>
-          <li class="nav-item"><button onclick="App.scrollToMidterms()" style="color:var(--amber-light);">Mid-Terms <span class="badge-new-pulse" style="font-size:0.6rem; padding:0.1rem 0.4rem; margin-left:0.25rem;">NEW</span></button></li>
+          <li class="nav-item"><button data-view="missed" onclick="App.navigateTo('missed')">Missed <span class="badge-missed-count" id="navMissedCount">0</span></button></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <!-- Light / Dark Mode Toggle -->
         <button class="btn-theme-toggle" id="themeToggleBtn" onclick="App.toggleTheme()" title="Switch Light / Dark Mode">
           <span id="themeToggleIcon" style="display:flex; align-items:center;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="5"></circle>
               <line x1="12" y1="1" x2="12" y2="3"></line>
               <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -65,10 +64,11 @@
           <div class="progress-pill-bar">
             <div class="progress-pill-fill" id="headerProgressBar"></div>
           </div>
-          <span id="headerProgressCount" style="color: var(--text-muted);">0/73</span>
+          <span id="headerProgressCount" style="color: var(--text-muted);">0/201</span>
         </div>
+
         <button class="btn-icon-subtle" onclick="App.showResetModal()" title="Reset All Progress">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
             <path d="M3 3v5h5"></path>
           </svg>
@@ -85,37 +85,37 @@
          ========================================== -->
     <section id="view-home" class="view-section active">
       <div class="hero-banner">
-        <div class="hero-badge-wrap">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          100% Slide-Verified Questions & Answers
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot"></span>
+          Source-Verified Study Platform
         </div>
         <h2 class="hero-title">English Exam <span>Preparation</span></h2>
-        <p class="hero-subtitle">Practice your lecture questions and get instant feedback. Every question, option, and answer key is extracted directly from the lecture PowerPoint slides.</p>
+        <p class="hero-subtitle">Practice original lecture exercises, after-midterm readings, and past midterm exams with instant deterministic feedback.</p>
         
         <div class="hero-stats-row">
           <div class="stat-card">
             <div class="stat-icon cyan">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
             </div>
             <div class="stat-info">
-              <div class="stat-value" id="homeTotalQuestions">73</div>
+              <div class="stat-value" id="homeTotalQuestions">201</div>
               <div class="stat-label">Total Questions</div>
             </div>
           </div>
 
           <div class="stat-card">
             <div class="stat-icon teal">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
             </div>
             <div class="stat-info">
-              <div class="stat-value">5</div>
-              <div class="stat-label">Lectures</div>
+              <div class="stat-value">10</div>
+              <div class="stat-label">Lectures &amp; Exams</div>
             </div>
           </div>
 
           <div class="stat-card">
             <div class="stat-icon emerald">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
             </div>
             <div class="stat-info">
               <div class="stat-value" id="homeCompletedCount">0</div>
@@ -125,7 +125,7 @@
 
           <div class="stat-card">
             <div class="stat-icon amber">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
             </div>
             <div class="stat-info">
               <div class="stat-value" id="homeProgressPct">0%</div>
@@ -135,125 +135,147 @@
         </div>
 
         <div class="hero-actions">
-          <button class="btn-primary" onclick="App.startPracticeAll()">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-            Practice All Lectures
+          <button class="btn-primary" onclick="App.startPracticeLecture('after-mid-all')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            Practice After Mid Lectures
+            <span class="badge-new" style="margin-left: 0.2rem;">NEW</span>
+          </button>
+          <button class="btn-secondary" onclick="App.startPracticeAll()">
+            Practice Revision
           </button>
           <button class="btn-secondary" onclick="App.navigateTo('exam')">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-            Take an Exam
+            Exam Mode
           </button>
           <button class="btn-secondary" onclick="App.navigateTo('flashcards')">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-            Flashcard Flip
+            Flashcards
           </button>
         </div>
       </div>
 
-      
-      
       <!-- ==========================================
-           NEW: MISSED QUESTIONS SECTION
+           SECTION 1 (NEW): AFTER MID EXAM LECTURES
            ========================================== -->
-      <section class="new-missed-section" id="missedSection">
-        <div class="section-header-row" style="margin-bottom: 1.25rem; flex-wrap: wrap; gap: 1rem;">
+      <section class="home-section-block after-mid-block" id="afterMidSection">
+        <div class="section-header-row" style="flex-wrap: wrap; gap: 1rem;">
           <div>
-            <div style="display:flex; align-items:center; gap: 0.65rem; margin-bottom: 0.35rem;">
-              <span class="badge-new-pulse badge-rose-pulse">NEW</span>
-              <h2 style="font-size: 1.6rem; font-weight: 800; color: #FFFFFF; display: inline-flex; align-items: center; gap: 0.5rem;">
-                Missed Questions Archive
-              </h2>
+            <div class="section-title-group">
+              <h2>After Mid Exam Lectures</h2>
+              <span class="badge-new">NEW</span>
             </div>
-            <p style="color: var(--text-secondary); font-size: 0.92rem;">
-              All questions answered incorrectly across all lectures and exams, categorized clearly by section.
-            </p>
+            <p>Latest lecture PDFs with original PDF exercises separated from extra explanation-based practice questions.</p>
           </div>
-          <div style="display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap;">
-            <button class="btn-primary btn-missed-practice" id="btnPracticeMissed" onclick="App.startPracticeMissed()">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-              Practice Missed (<span id="homeMissedCountBtn">0</span> Qs)
-            </button>
-            <button class="btn-secondary" onclick="App.navigateTo('missed')">
-              View All Mistakes
+          <div>
+            <button class="btn-primary" onclick="App.startPracticeLecture('after-mid-all')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              Practice All (68 Qs)
             </button>
           </div>
         </div>
 
-        <!-- Section Breakdown Chips -->
-        <div class="missed-breakdown-wrap" id="homeMissedBreakdown">
+        <div class="after-mid-cards-grid" id="afterMidCardsContainer">
           <!-- Rendered dynamically by JS -->
         </div>
       </section>
 
       <!-- ==========================================
-           NEW: MID-TERM EXAMS SECTION (OFFICIAL 2026)
+           SECTION 2: REVISION (ALL PREVIOUS CONTENT)
            ========================================== -->
-      <section class="new-midterm-section" id="midtermSection">
-        <div class="section-header-row" style="margin-bottom: 1.4rem; flex-wrap: wrap; gap: 1rem;">
+      <section class="home-section-block revision-block" id="revisionSection">
+        <div class="section-header-row" style="flex-wrap: wrap; gap: 1rem;">
           <div>
-            <div style="display:flex; align-items:center; gap: 0.65rem; margin-bottom: 0.4rem;">
-              <span class="badge-new-pulse">NEW</span>
-              <h2 style="font-size: 1.6rem; font-weight: 800; color: #FFFFFF; display: inline-flex; align-items: center; gap: 0.5rem;">
-                Mid-Term Exam Collection
-              </h2>
-            </div>
-            <p style="color: var(--text-secondary); font-size: 0.92rem;">
-              Three official 1-hour Mid-Term exams (Exam 1, Exam 2, Exam 3) • 60 questions with verified answer keys (True/False &amp; MCQs).
-            </p>
+            <h2>Revision</h2>
+            <p>All previous course lectures, midterm exams, and your missed questions archive.</p>
           </div>
-          <div>
-            <button class="btn-primary" onclick="App.startPracticeMidterm('midterm-all')" style="background: linear-gradient(135deg, #F59E0B, #D97706); box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35);">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+
+          <!-- Clean Segmented Tabs inside Revision -->
+          <div class="segmented-tabs" id="revisionTabs">
+            <button class="seg-tab active" data-tab="lectures" onclick="App.switchRevisionTab('lectures', this)">
+              Course Lectures <span class="seg-count">5</span>
+            </button>
+            <button class="seg-tab" data-tab="midterms" onclick="App.switchRevisionTab('midterms', this)">
+              Mid-Term Exams <span class="seg-count">3</span>
+            </button>
+            <button class="seg-tab" data-tab="missed" onclick="App.switchRevisionTab('missed', this)">
+              Missed Questions <span class="seg-count" id="revMissedTabCount">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Revision Tab 1: Course Lectures -->
+        <div class="revision-panel active" id="rev-panel-lectures">
+          <div class="lecture-cards-grid" id="lectureCardsContainer">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Revision Tab 2: Mid-Term Exams -->
+        <div class="revision-panel" id="rev-panel-midterms">
+          <div class="revision-subbar">
+            <span>Three official 1-hour Mid-Term exams (60 questions total)</span>
+            <button class="btn-secondary" style="padding: 0.45rem 0.9rem; font-size: 0.84rem;" onclick="App.startPracticeMidterm('midterm-all')">
               Practice All Mid-Terms (60 Qs)
             </button>
           </div>
+          <div class="midterm-cards-grid" id="midtermCardsContainer">
+            <!-- Rendered dynamically by JS -->
+          </div>
         </div>
 
-        <div class="midterm-cards-grid" id="midtermCardsContainer">
-          <!-- Rendered dynamically by JS -->
+        <!-- Revision Tab 3: Missed Questions -->
+        <div class="revision-panel" id="rev-panel-missed">
+          <div class="revision-subbar">
+            <span>All questions answered incorrectly across lectures and exams, grouped by section</span>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button class="btn-primary btn-missed-practice" id="btnPracticeMissed" style="padding: 0.45rem 0.95rem; font-size: 0.84rem;" onclick="App.startPracticeMissed()">
+                Practice Missed (<span id="homeMissedCountBtn">0</span> Qs)
+              </button>
+              <button class="btn-secondary" style="padding: 0.45rem 0.9rem; font-size: 0.84rem;" onclick="App.navigateTo('missed')">
+                Open Full Archive
+              </button>
+            </div>
+          </div>
+          <div class="missed-breakdown-wrap" id="homeMissedBreakdown">
+            <!-- Rendered dynamically by JS -->
+          </div>
         </div>
       </section>
 
-      <!-- Lectures Grid -->
-      <div class="section-header-row">
-        <div>
-          <h2>Course Lectures</h2>
-          <p>Select a lecture to practice its original PowerPoint questions</p>
-        </div>
-      </div>
-
-      <div class="lecture-cards-grid" id="lectureCardsContainer">
-        <!-- Rendered dynamically -->
-      </div>
-
       <!-- Study Modes Overview -->
-      <div class="section-header-row">
+      <div class="section-header-row" style="margin-top: 2.5rem;">
         <div>
-          <h2>Available Study Modes</h2>
-          <p>Different ways to master the lecture material</p>
+          <h2>Study Modes</h2>
+          <p>Choose how you want to review the material</p>
         </div>
       </div>
 
       <div class="study-modes-strip">
         <div class="mode-strip-card" onclick="App.navigateTo('practice')">
-          <span class="stat-icon cyan" style="width:36px; height:36px; font-size:1rem;">🎯</span>
+          <div class="mode-icon-box cyan">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          </div>
           <h3>Practice Mode</h3>
-          <p>Step-by-step interactive questions with immediate feedback, detailed slide answers, and explanations.</p>
+          <p>Step-by-step questions with instant verification and slide explanations.</p>
         </div>
         <div class="mode-strip-card" onclick="App.navigateTo('exam')">
-          <span class="stat-icon teal" style="width:36px; height:36px; font-size:1rem;">📝</span>
+          <div class="mode-icon-box teal">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          </div>
           <h3>Exam Mode</h3>
-          <p>Simulate test conditions without answer reveals until the end. Get complete score analytics and reviews.</p>
+          <p>Timed-style exam without hints until submission, with full post-exam review.</p>
         </div>
         <div class="mode-strip-card" onclick="App.navigateTo('flashcards')">
-          <span class="stat-icon amber" style="width:36px; height:36px; font-size:1rem;">🎴</span>
+          <div class="mode-icon-box amber">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+          </div>
           <h3>Flashcard Mode</h3>
-          <p>Test active recall. Click or press space to flip the card and reveal verified answers from the slides.</p>
+          <p>Active recall cards—click or press Space to flip and verify your answer.</p>
         </div>
         <div class="mode-strip-card" onclick="App.navigateTo('review')">
-          <span class="stat-icon emerald" style="width:36px; height:36px; font-size:1rem;">🔍</span>
+          <div class="mode-icon-box emerald">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </div>
           <h3>Quick Review</h3>
-          <p>Browse, filter, and search through all 73 questions and answers in a compact reference layout.</p>
+          <p>Search and filter every question and answer key in a compact list.</p>
         </div>
       </div>
     </section>
@@ -266,35 +288,44 @@
         <div class="quiz-breadcrumbs">
           <button onclick="App.navigateTo('home')">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"></path><polyline points="12 19 5 12 12 5"></polyline></svg>
-            Back to Lectures
+            Back to Home
           </button>
           <span>/</span>
-          <span id="practiceCurrentLectureBreadcrumb" style="color: var(--text-primary); font-weight: 600;">Ambiguity</span>
+          <span id="practiceCurrentLectureBreadcrumb" style="color: var(--text-primary); font-weight: 600;">After Mid</span>
         </div>
 
         <div class="quiz-filter-group">
-          <label style="font-size: 0.85rem; color: var(--text-muted);">Lecture:</label>
+          <label style="font-size: 0.85rem; color: var(--text-muted);">Set:</label>
           <select id="practiceLectureSelect" class="select-custom" onchange="App.changePracticeLecture(this.value)">
-            <optgroup label="⚠️ My Errors (NEW)">
-              <option value="missed-all">⚠️ Missed Questions Only</option>
+            <optgroup label="After Mid Exam Lectures (NEW)">
+              <option value="after-mid-all">All After Mid Lectures (68 Qs)</option>
+              <option value="ai-recruiter">How to Deal with an AI Recruiter? — All (18 Qs)</option>
+              <option value="ai-recruiter-pdf">How to Deal with an AI Recruiter? — PDF Exercises (8 Qs)</option>
+              <option value="ai-recruiter-exp">How to Deal with an AI Recruiter? — From Explanation (10 Qs)</option>
+              <option value="job-interviewing">Job Interviewing — All (50 Qs)</option>
+              <option value="job-interviewing-pdf">Job Interviewing — PDF Questions &amp; Assignment 1 (40 Qs)</option>
+              <option value="job-interviewing-exp">Job Interviewing — From Explanation (10 Qs)</option>
             </optgroup>
-            <optgroup label="⭐ Mid-Term Exams (NEW)">
-              <option value="midterm-all">All Mid-Term Exams (60 Questions)</option>
-              <option value="midterm-exam-1">Mid-Term Exam 1 (20 Questions)</option>
-              <option value="midterm-exam-2">Mid-Term Exam 2 (20 Questions)</option>
-              <option value="midterm-exam-3">Mid-Term Exam 3 (20 Questions)</option>
+            <optgroup label="Revision — Course Lectures">
+              <option value="all">All Revision Lectures (73 Qs)</option>
+              <option value="ambiguity">01. Ambiguity (16 Qs)</option>
+              <option value="collocations">02. Collocations (12 Qs)</option>
+              <option value="presentations">03. Presentations (22 Qs)</option>
+              <option value="working-life">04. Working Life (11 Qs)</option>
+              <option value="writing-a-cv">05. Writing a CV (12 Qs)</option>
             </optgroup>
-            <optgroup label="📚 Course Lectures">
-              <option value="all">Practice All Lectures (73 Questions)</option>
-              <option value="ambiguity">01. Ambiguity (16 Questions)</option>
-              <option value="collocations">02. Collocations (12 Questions)</option>
-              <option value="presentations">03. Presentations (22 Questions)</option>
-              <option value="working-life">04. Working Life (11 Questions)</option>
-              <option value="writing-a-cv">05. Writing a CV (12 Questions)</option>
+            <optgroup label="Revision — Mid-Term Exams">
+              <option value="midterm-all">All Mid-Term Exams (60 Qs)</option>
+              <option value="midterm-exam-1">Mid-Term Exam 1 (20 Qs)</option>
+              <option value="midterm-exam-2">Mid-Term Exam 2 (20 Qs)</option>
+              <option value="midterm-exam-3">Mid-Term Exam 3 (20 Qs)</option>
+            </optgroup>
+            <optgroup label="Revision — My Errors">
+              <option value="missed-all">Missed Questions Only</option>
             </optgroup>
           </select>
-          <button class="btn-secondary" style="padding: 0.5rem 0.8rem; font-size: 0.85rem;" onclick="App.resetCurrentLecturePractice()" title="Reset progress for this lecture">
-            Reset Lecture
+          <button class="btn-secondary" style="padding: 0.5rem 0.8rem; font-size: 0.85rem;" onclick="App.resetCurrentLecturePractice()" title="Reset progress for this set">
+            Reset Set
           </button>
         </div>
       </div>
@@ -305,6 +336,7 @@
           <div class="q-meta-left">
             <span class="pill-lecture" id="practicePillLecture">Lecture 01</span>
             <span class="pill-slide" id="practicePillSlide">Slide 8</span>
+            <span class="pill-source" id="practicePillSource" style="display: none;">PDF Original</span>
             <span class="pill-type" id="practicePillType">Multiple Choice</span>
           </div>
           <div class="q-counter" id="practiceQCounter">Question 1 of 16</div>
@@ -314,9 +346,7 @@
         <h3 class="question-prompt" id="practiceQuestionText">Loading question...</h3>
 
         <!-- Interactive Answer Container (Options, Inputs, or Matching) -->
-        <div id="practiceInteractiveArea">
-          <!-- Dynamic inputs rendered by JS -->
-        </div>
+        <div id="practiceInteractiveArea"></div>
 
         <!-- Feedback Alert Banner -->
         <div class="feedback-banner" id="practiceFeedbackBanner">
@@ -354,49 +384,70 @@
     <section id="view-exam" class="view-section">
       <!-- Exam Setup Box -->
       <div id="examSetupView" class="glass-panel exam-setup-box">
-        <h2 class="exam-setup-title">Lecture Exam Simulation</h2>
-        <p class="exam-setup-desc">Test your knowledge under exam conditions. Answers are hidden until you finish and submit your exam.</p>
+        <h2 class="exam-setup-title">Exam Simulation</h2>
+        <p class="exam-setup-desc">Test your knowledge under exam conditions. Answers are hidden until you submit.</p>
 
-        <div class="exam-options-grid">
-          <div class="exam-option-card selected" data-scope="all" onclick="App.selectExamScope('all', this)">
-            <h4 style="margin-bottom: 0.3rem;">Full Course Exam</h4>
-            <p style="font-size: 0.82rem; color: var(--text-muted);">All 5 lectures & 73 questions</p>
+        <div class="exam-group-label">After Mid Exam Lectures <span class="badge-new" style="margin-left: 0.35rem;">NEW</span></div>
+        <div class="exam-options-grid" style="margin-bottom: 1.5rem;">
+          <div class="exam-option-card selected" data-scope="after-mid-all" onclick="App.selectExamScope('after-mid-all', this)">
+            <h4>All After Mid Lectures</h4>
+            <p>Both PDFs (68 questions)</p>
           </div>
-          <div class="exam-option-card" data-scope="midterm-all" onclick="App.selectExamScope('midterm-all', this)" style="border-color: rgba(245, 158, 11, 0.4);">
-            <h4 style="margin-bottom: 0.3rem; color: var(--amber-light);">⭐ All Mid-Terms [NEW]</h4>
-            <p style="font-size: 0.82rem; color: var(--text-muted);">All 3 Exams & 60 questions</p>
+          <div class="exam-option-card" data-scope="ai-recruiter" onclick="App.selectExamScope('ai-recruiter', this)">
+            <h4>How to Deal with an AI Recruiter?</h4>
+            <p>18 questions (8 PDF + 10 Explanation)</p>
+          </div>
+          <div class="exam-option-card" data-scope="job-interviewing" onclick="App.selectExamScope('job-interviewing', this)">
+            <h4>Job Interviewing</h4>
+            <p>50 questions (40 PDF + 10 Explanation)</p>
+          </div>
+          <div class="exam-option-card" data-scope="job-interviewing-pdf" onclick="App.selectExamScope('job-interviewing-pdf', this)">
+            <h4>Job Interviewing (PDF Only)</h4>
+            <p>20 MCQs + 20 Assignment 1</p>
+          </div>
+        </div>
+
+        <div class="exam-group-label">Revision — Lectures &amp; Mid-Terms</div>
+        <div class="exam-options-grid">
+          <div class="exam-option-card" data-scope="all" onclick="App.selectExamScope('all', this)">
+            <h4>All Revision Lectures</h4>
+            <p>5 lectures (73 questions)</p>
+          </div>
+          <div class="exam-option-card" data-scope="midterm-all" onclick="App.selectExamScope('midterm-all', this)">
+            <h4>All Mid-Term Exams</h4>
+            <p>3 Exams (60 questions)</p>
           </div>
           <div class="exam-option-card" data-scope="midterm-exam-1" onclick="App.selectExamScope('midterm-exam-1', this)">
-            <h4 style="margin-bottom: 0.3rem;">Mid-Term Exam 1</h4>
-            <p style="font-size: 0.82rem; color: var(--text-muted);">20 questions (10 T/F + 10 MCQ)</p>
+            <h4>Mid-Term Exam 1</h4>
+            <p>20 questions (10 T/F + 10 MCQ)</p>
           </div>
           <div class="exam-option-card" data-scope="midterm-exam-2" onclick="App.selectExamScope('midterm-exam-2', this)">
-            <h4 style="margin-bottom: 0.3rem;">Mid-Term Exam 2</h4>
-            <p style="font-size: 0.82rem; color: var(--text-muted);">20 questions (10 T/F + 10 MCQ)</p>
+            <h4>Mid-Term Exam 2</h4>
+            <p>20 questions (10 T/F + 10 MCQ)</p>
           </div>
           <div class="exam-option-card" data-scope="midterm-exam-3" onclick="App.selectExamScope('midterm-exam-3', this)">
-            <h4 style="margin-bottom: 0.3rem;">Mid-Term Exam 3</h4>
-            <p style="font-size: 0.82rem; color: var(--text-muted);">20 questions (10 T/F + 10 MCQ)</p>
+            <h4>Mid-Term Exam 3</h4>
+            <p>20 questions (10 T/F + 10 MCQ)</p>
           </div>
           <div class="exam-option-card" data-scope="ambiguity" onclick="App.selectExamScope('ambiguity', this)">
-            <h4 style="margin-bottom: 0.3rem;">01. Ambiguity</h4>
-            <p style="font-size: 0.82rem; color: var(--text-muted);">16 questions</p>
+            <h4>01. Ambiguity</h4>
+            <p>16 questions</p>
           </div>
           <div class="exam-option-card" data-scope="collocations" onclick="App.selectExamScope('collocations', this)">
-            <h4 style="margin-bottom: 0.3rem;">02. Collocations</h4>
-            <p style="font-size: 0.82rem; color: var(--text-muted);">12 questions</p>
+            <h4>02. Collocations</h4>
+            <p>12 questions</p>
           </div>
           <div class="exam-option-card" data-scope="presentations" onclick="App.selectExamScope('presentations', this)">
-            <h4 style="margin-bottom: 0.3rem;">03. Presentations</h4>
-            <p style="font-size: 0.82rem; color: var(--text-muted);">22 questions</p>
+            <h4>03. Presentations</h4>
+            <p>22 questions</p>
           </div>
           <div class="exam-option-card" data-scope="working-life" onclick="App.selectExamScope('working-life', this)">
-            <h4 style="margin-bottom: 0.3rem;">04. Working Life</h4>
-            <p style="font-size: 0.82rem; color: var(--text-muted);">11 questions</p>
+            <h4>04. Working Life</h4>
+            <p>11 questions</p>
           </div>
           <div class="exam-option-card" data-scope="writing-a-cv" onclick="App.selectExamScope('writing-a-cv', this)">
-            <h4 style="margin-bottom: 0.3rem;">05. Writing a CV</h4>
-            <p style="font-size: 0.82rem; color: var(--text-muted);">12 questions</p>
+            <h4>05. Writing a CV</h4>
+            <p>12 questions</p>
           </div>
         </div>
 
@@ -408,21 +459,18 @@
       <!-- Active Exam Interface -->
       <div id="examActiveView" style="display: none;">
         <div class="exam-active-layout">
-          <!-- Main Exam Question Area -->
           <div class="quiz-card">
             <div class="quiz-card-header">
               <div class="q-meta-left">
                 <span class="pill-lecture" id="examPillLecture">Lecture 01</span>
                 <span class="pill-slide" id="examPillSlide">Slide 8</span>
               </div>
-              <div class="q-counter" id="examQCounter">Question 1 of 73</div>
+              <div class="q-counter" id="examQCounter">Question 1 of 68</div>
             </div>
 
             <h3 class="question-prompt" id="examQuestionText">Exam Question Text</h3>
 
-            <div id="examInteractiveArea">
-              <!-- Rendered options without immediate feedback -->
-            </div>
+            <div id="examInteractiveArea"></div>
 
             <div class="quiz-controls-bar" style="margin-top: 2rem;">
               <div class="quiz-nav-btns">
@@ -436,21 +484,18 @@
                 </button>
               </div>
 
-              <button class="btn-primary" style="background: linear-gradient(135deg, var(--emerald-primary), #059669);" onclick="App.confirmSubmitExam()">
+              <button class="btn-primary" style="background: var(--emerald-primary);" onclick="App.confirmSubmitExam()">
                 Submit Exam
               </button>
             </div>
           </div>
 
-          <!-- Exam Palette Navigator -->
           <div class="glass-panel exam-palette-panel">
             <div class="exam-palette-title">
               <span>Question Palette</span>
               <span id="examPaletteProgress" style="font-size: 0.8rem; color: var(--cyan-light);">0 Answered</span>
             </div>
-            <div class="exam-palette-grid" id="examPaletteGrid">
-              <!-- Buttons 1 to N -->
-            </div>
+            <div class="exam-palette-grid" id="examPaletteGrid"></div>
             <button class="btn-secondary" style="width: 100%; font-size: 0.82rem; justify-content: center;" onclick="App.exitExamEarly()">
               Exit Exam
             </button>
@@ -466,7 +511,7 @@
             <div class="score-label" id="examScoreGrade">PASSED</div>
           </div>
           <h2 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 0.5rem;" id="examResultsTitle">Exam Completed!</h2>
-          <p style="color: var(--text-secondary); font-size: 0.95rem;">Review your answers below compared directly to the PowerPoint slide keys.</p>
+          <p style="color: var(--text-secondary); font-size: 0.95rem;">Review your answers below compared directly to the verified source keys.</p>
 
           <div class="score-breakdown-row">
             <div class="breakdown-item">
@@ -490,9 +535,7 @@
         </div>
 
         <h3 style="font-size: 1.3rem; margin-bottom: 1rem;">Detailed Question Review</h3>
-        <div class="review-list" id="examReviewListContainer">
-          <!-- Detailed list of exam answers -->
-        </div>
+        <div class="review-list" id="examReviewListContainer"></div>
       </div>
     </section>
 
@@ -510,34 +553,42 @@
 
           <div class="quiz-filter-group">
             <select id="flashcardLectureSelect" class="select-custom" onchange="App.changeFlashcardLecture(this.value)">
-              <option value="all">All Course Lectures (73 Cards)</option>
-              <option value="midterm-all">⭐ All Mid-Term Exams (60 Cards)</option>
-              <option value="midterm-exam-1">Mid-Term Exam 1 (20 Cards)</option>
-              <option value="midterm-exam-2">Mid-Term Exam 2 (20 Cards)</option>
-              <option value="midterm-exam-3">Mid-Term Exam 3 (20 Cards)</option>
-              <option value="ambiguity">01. Ambiguity</option>
-              <option value="collocations">02. Collocations</option>
-              <option value="presentations">03. Presentations</option>
-              <option value="working-life">04. Working Life</option>
-              <option value="writing-a-cv">05. Writing a CV</option>
+              <optgroup label="After Mid Exam Lectures (NEW)">
+                <option value="after-mid-all">All After Mid Lectures (68 Cards)</option>
+                <option value="ai-recruiter">How to Deal with an AI Recruiter? (18 Cards)</option>
+                <option value="job-interviewing">Job Interviewing (50 Cards)</option>
+              </optgroup>
+              <optgroup label="Revision — Course Lectures">
+                <option value="all">All Course Lectures (73 Cards)</option>
+                <option value="ambiguity">01. Ambiguity</option>
+                <option value="collocations">02. Collocations</option>
+                <option value="presentations">03. Presentations</option>
+                <option value="working-life">04. Working Life</option>
+                <option value="writing-a-cv">05. Writing a CV</option>
+              </optgroup>
+              <optgroup label="Revision — Mid-Term Exams">
+                <option value="midterm-all">All Mid-Term Exams (60 Cards)</option>
+                <option value="midterm-exam-1">Mid-Term Exam 1 (20 Cards)</option>
+                <option value="midterm-exam-2">Mid-Term Exam 2 (20 Cards)</option>
+                <option value="midterm-exam-3">Mid-Term Exam 3 (20 Cards)</option>
+              </optgroup>
             </select>
           </div>
         </div>
 
         <!-- 3D Flip Card -->
         <div class="flashcard-card" id="flashcardElement" onclick="App.flipFlashcard()">
-          <!-- Front Face -->
           <div class="flashcard-face flashcard-front">
             <div class="quiz-card-header" style="border: none; padding: 0;">
               <div class="q-meta-left">
-                <span class="pill-lecture" id="flashcardPillLecture">Lecture 01</span>
-                <span class="pill-slide" id="flashcardPillSlide">Slide 8</span>
+                <span class="pill-lecture" id="flashcardPillLecture">Lecture</span>
+                <span class="pill-slide" id="flashcardPillSlide">Slide</span>
               </div>
-              <div class="q-counter" id="flashcardCounter">Card 1 of 73</div>
+              <div class="q-counter" id="flashcardCounter">Card 1</div>
             </div>
 
             <div style="margin: auto 0;">
-              <h3 class="question-prompt" style="font-size: 1.45rem; text-align: center;" id="flashcardFrontText">
+              <h3 class="question-prompt" style="font-size: 1.4rem; text-align: center;" id="flashcardFrontText">
                 Question Text
               </h3>
             </div>
@@ -548,13 +599,12 @@
             </div>
           </div>
 
-          <!-- Back Face -->
           <div class="flashcard-face flashcard-back">
             <div class="quiz-card-header" style="border: none; padding: 0;">
               <div class="q-meta-left">
                 <span class="pill-slide" style="background: var(--emerald-bg); color: var(--emerald-primary); border-color: var(--emerald-border);">Verified Answer</span>
               </div>
-              <div class="q-counter" style="color: var(--cyan-light);">Slide Source Key</div>
+              <div class="q-counter" style="color: var(--cyan-light);">Source Key</div>
             </div>
 
             <div style="margin: auto 0;">
@@ -571,7 +621,6 @@
           </div>
         </div>
 
-        <!-- Flashcard Nav Controls -->
         <div class="flashcard-actions-row">
           <button class="btn-secondary" onclick="App.flashcardPrev()">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -594,61 +643,50 @@
     <section id="view-review" class="view-section">
       <div class="section-header-row">
         <div>
-          <h2>Lecture Question & Answer Repository</h2>
-          <p>Instant search and reference across all 73 questions and verified slide answers</p>
+          <h2>Question &amp; Answer Repository</h2>
+          <p>Search and filter across all 201 questions and verified answer keys</p>
         </div>
       </div>
 
       <div class="review-header-bar">
         <div class="review-search-wrap">
           <svg class="search-icon-pos" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          <input type="text" id="reviewSearchInput" class="review-search-input" placeholder="Search questions, options, slide answers, or keywords..." oninput="App.onReviewSearch(this.value)">
+          <input type="text" id="reviewSearchInput" class="review-search-input" placeholder="Search questions, options, answers, or keywords..." oninput="App.onReviewSearch(this.value)">
         </div>
 
         <div class="review-filter-chips" id="reviewLectureFilters">
-          <button class="chip-btn active" data-filter="all" onclick="App.setReviewLectureFilter('all', this)">All Lectures</button>
+          <button class="chip-btn active" data-filter="all" onclick="App.setReviewLectureFilter('all', this)">All (201)</button>
+          <button class="chip-btn" data-filter="after-mid-all" onclick="App.setReviewLectureFilter('after-mid-all', this)">After Mid (68)</button>
+          <button class="chip-btn" data-filter="ai-recruiter" onclick="App.setReviewLectureFilter('ai-recruiter', this)">AI Recruiter (18)</button>
+          <button class="chip-btn" data-filter="job-interviewing" onclick="App.setReviewLectureFilter('job-interviewing', this)">Job Interviewing (50)</button>
           <button class="chip-btn" data-filter="ambiguity" onclick="App.setReviewLectureFilter('ambiguity', this)">01. Ambiguity</button>
           <button class="chip-btn" data-filter="collocations" onclick="App.setReviewLectureFilter('collocations', this)">02. Collocations</button>
           <button class="chip-btn" data-filter="presentations" onclick="App.setReviewLectureFilter('presentations', this)">03. Presentations</button>
           <button class="chip-btn" data-filter="working-life" onclick="App.setReviewLectureFilter('working-life', this)">04. Working Life</button>
           <button class="chip-btn" data-filter="writing-a-cv" onclick="App.setReviewLectureFilter('writing-a-cv', this)">05. Writing a CV</button>
-          <button class="chip-btn" data-filter="midterm-all" onclick="App.setReviewLectureFilter('midterm-all', this)" style="border-color: rgba(245, 158, 11, 0.4); color: var(--amber-light);">⭐ All Mid-Terms</button>
-          <button class="chip-btn" data-filter="midterm-exam-1" onclick="App.setReviewLectureFilter('midterm-exam-1', this)">Mid-Term 1</button>
-          <button class="chip-btn" data-filter="midterm-exam-2" onclick="App.setReviewLectureFilter('midterm-exam-2', this)">Mid-Term 2</button>
-          <button class="chip-btn" data-filter="midterm-exam-3" onclick="App.setReviewLectureFilter('midterm-exam-3', this)">Mid-Term 3</button>
+          <button class="chip-btn" data-filter="midterm-all" onclick="App.setReviewLectureFilter('midterm-all', this)">Mid-Terms (60)</button>
         </div>
       </div>
 
       <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;" id="reviewCountStatus">
-        Showing 73 questions
+        Showing 201 questions
       </div>
 
-      <div class="review-list" id="reviewQuestionsList">
-        <!-- Dynamically rendered review items -->
-      </div>
+      <div class="review-list" id="reviewQuestionsList"></div>
     </section>
 
-    <!-- Page Footer -->
-    <footer class="app-footer">
-      <div class="footer-credit">developed by <strong>Omar Wael Omar</strong></div>
-    </footer>
-
-  
     <!-- ==========================================
-         VIEW 6: MISSED QUESTIONS (NEW)
+         VIEW 6: MISSED QUESTIONS
          ========================================== -->
     <section id="view-missed" class="view-section">
       <div class="section-header-row" style="margin-bottom: 1.4rem; flex-wrap: wrap; gap: 1rem;">
         <div>
-          <div style="display:flex; align-items:center; gap: 0.65rem; margin-bottom: 0.35rem;">
-            <h2>Missed Questions Review</h2>
-            <span class="badge-new-pulse badge-rose-pulse">NEW</span>
-          </div>
-          <p>Review every question you answered incorrectly, categorized by origin, with your answer vs verified slide key.</p>
+          <h2>Missed Questions Review</h2>
+          <p>Review every question you answered incorrectly, categorized by section, with your answer vs. verified key.</p>
         </div>
         <div style="display:flex; gap: 0.6rem; align-items: center; flex-wrap: wrap;">
           <button class="btn-primary btn-missed-practice" onclick="App.startPracticeMissed()">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
             Practice Missed Questions
           </button>
           <button class="btn-secondary" onclick="App.clearAllMissedQuestions()" title="Mark all missed questions as resolved">
@@ -657,16 +695,14 @@
         </div>
       </div>
 
-      <!-- Filter by Section Chips -->
-      <div class="review-filter-chips" id="missedSectionFilterChips" style="margin-bottom: 1.5rem;">
-        <!-- Rendered dynamically by JS -->
-      </div>
-
-      <!-- Missed Questions List -->
-      <div class="review-list" id="missedQuestionsContainer">
-        <!-- Rendered dynamically by JS -->
-      </div>
+      <div class="review-filter-chips" id="missedSectionFilterChips" style="margin-bottom: 1.5rem;"></div>
+      <div class="review-list" id="missedQuestionsContainer"></div>
     </section>
+
+    <!-- Page Footer -->
+    <footer class="app-footer">
+      <div class="footer-credit">developed by <strong>Omar Wael Omar</strong></div>
+    </footer>
 
   </main>
 

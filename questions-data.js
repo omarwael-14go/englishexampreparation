@@ -2192,6 +2192,1187 @@ const MIDTERM_QUESTIONS_DATA = [
 // Append Mid-Term Questions to the master question bank
 MIDTERM_QUESTIONS_DATA.forEach(q => QUESTIONS_DATA.push(q));
 
+
+// ==========================================
+// NEW: AFTER MID EXAM LECTURES (68 QUESTIONS)
+// ==========================================
+const AFTER_MID_LECTURES_DATA = [
+  {
+    "id": "ai-recruiter",
+    "title": "How to Deal with an AI Recruiter?",
+    "category": "Reading",
+    "badge": "PDF 01",
+    "shortDesc": "Understanding AI recruiters, Dos & Don'ts, keyword & metric optimization, and model interview responses.",
+    "pdfCount": 8,
+    "expCount": 10
+  },
+  {
+    "id": "job-interviewing",
+    "title": "Job Interviewing",
+    "category": "Communication Skills",
+    "badge": "PDF 02",
+    "shortDesc": "5 interview types, preparation, dress code, timing, rapport, body language, tough/money/boss questions, and Assignment 1.",
+    "pdfCount": 40,
+    "expCount": 10
+  }
+];
+
+const AFTER_MID_QUESTIONS_DATA = [
+  {
+    "id": "ai-rec-pdf-01",
+    "lectureId": "ai-recruiter",
+    "lectureTitle": "How to Deal with an AI Recruiter?",
+    "slide": "PDF Exercises — Q1",
+    "sourceOrigin": "pdf",
+    "type": "multiple-choice",
+    "question": "1. Please introduce yourself.",
+    "options": [
+      "a) “Hi, I’m fun, creative, and I love social media.”",
+      "b) “I am a digital marketing specialist with five years of experience in campaign management, content creation, and analytics.”",
+      "c) “I’ve used Instagram a lot for my personal account, so I know what people like.”"
+    ],
+    "correctAnswer": "b) “I am a digital marketing specialist with five years of experience in campaign management, content creation, and analytics.”",
+    "explanation": "Uses specific keywords (“campaign management,” “analytics”) and avoids vague adjectives.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "ai-rec-pdf-02",
+    "lectureId": "ai-recruiter",
+    "lectureTitle": "How to Deal with an AI Recruiter?",
+    "slide": "PDF Exercises — Q2",
+    "sourceOrigin": "pdf",
+    "type": "multiple-choice",
+    "question": "2. Why are you interested in this position?",
+    "options": [
+      "a) “Because I like social media and I think this job looks fun.”",
+      "b) “I want to join your company because I admire your innovative digital campaigns and I can apply my skills in influencer outreach and paid advertising.”",
+      "c) “I need a job and this one pays well.”"
+    ],
+    "correctAnswer": "b) “I want to join your company because I admire your innovative digital campaigns and I can apply my skills in influencer outreach and paid advertising.”",
+    "explanation": "Links personal skills directly to company goals and uses industry keywords.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "ai-rec-pdf-03",
+    "lectureId": "ai-recruiter",
+    "lectureTitle": "How to Deal with an AI Recruiter?",
+    "slide": "PDF Exercises — Q3",
+    "sourceOrigin": "pdf",
+    "type": "multiple-choice",
+    "question": "3. Which motivation statement is least likely to pass AI screening?",
+    "options": [
+      "a) “I admire your strong online presence and believe I can contribute by applying my skills in paid advertising and content strategy.”",
+      "b) “I think this job would be fun because I enjoy social media and I use it every day.”",
+      "c) “I want to join your company to help expand its reach through analytics-driven campaigns and targeted audience growth.”"
+    ],
+    "correctAnswer": "b) “I think this job would be fun because I enjoy social media and I use it every day.”",
+    "explanation": "Sounds casual and lacks job-specific keywords or professional value.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "ai-rec-pdf-04",
+    "lectureId": "ai-recruiter",
+    "lectureTitle": "How to Deal with an AI Recruiter?",
+    "slide": "PDF Exercises — Q4",
+    "sourceOrigin": "pdf",
+    "type": "multiple-choice",
+    "question": "4. Which campaign description is most AI-friendly?",
+    "options": [
+      "a) “I managed Instagram and LinkedIn ads, increased engagement by 30%, and added 2,000 new followers in three months.”",
+      "b) “I ran several campaigns, and people seemed to really like the posts.”",
+      "c) “I improved social media for my company by trying new things and adjusting when necessary.”"
+    ],
+    "correctAnswer": "a) “I managed Instagram and LinkedIn ads, increased engagement by 30%, and added 2,000 new followers in three months.”",
+    "explanation": "Hits the sweet spot: keywords + metrics (30%, 2,000 followers, 3 months) + clarity.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "ai-rec-pdf-05",
+    "lectureId": "ai-recruiter",
+    "lectureTitle": "How to Deal with an AI Recruiter?",
+    "slide": "PDF Exercises — Q5",
+    "sourceOrigin": "pdf",
+    "type": "multiple-choice",
+    "question": "5. Which statement about success measurement might confuse AI?",
+    "options": [
+      "a) “I measure success using KPIs such as ROI, click-through rate, and engagement.”",
+      "b) “When people comment positively and my manager says it’s good, I know it worked.”",
+      "c) “I use data to track impressions, conversions, and audience growth over time.”"
+    ],
+    "correctAnswer": "b) “When people comment positively and my manager says it’s good, I know it worked.”",
+    "explanation": "Lacks specifics and measurable outcomes (KPIs / metrics).",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "ai-rec-pdf-06",
+    "lectureId": "ai-recruiter",
+    "lectureTitle": "How to Deal with an AI Recruiter?",
+    "slide": "PDF Exercises — Q6",
+    "sourceOrigin": "pdf",
+    "type": "multiple-choice",
+    "question": "6. Which problem-solving answer would likely be rejected by AI?",
+    "options": [
+      "a) “We had low engagement on LinkedIn. I solved it by adjusting posting times and creating thought-leadership articles, which doubled engagement.”",
+      "b) “One-time, social media was tough, but I stayed motivated and kept posting until it got better.”",
+      "c) “We faced low interaction. I used audience analysis and targeted content, improving the click-through rate by 25%.”"
+    ],
+    "correctAnswer": "b) “One-time, social media was tough, but I stayed motivated and kept posting until it got better.”",
+    "explanation": "Avoids technical terms and relies on subjective feedback, which AI may not recognize.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "ai-rec-pdf-07",
+    "lectureId": "ai-recruiter",
+    "lectureTitle": "How to Deal with an AI Recruiter?",
+    "slide": "PDF Exercises — Q7",
+    "sourceOrigin": "pdf",
+    "type": "multiple-choice",
+    "question": "7. Which tool answer is most precise?",
+    "options": [
+      "a) “I usually post directly from my phone, but I can learn new tools if necessary.”",
+      "b) “I use Canva for design, Hootsuite for scheduling, and Google Analytics for tracking performance.”",
+      "c) “I don’t really rely on tools because I’m creative enough to post without them.”"
+    ],
+    "correctAnswer": "b) “I use Canva for design, Hootsuite for scheduling, and Google Analytics for tracking performance.”",
+    "explanation": "Lists recognized industry tools that AI systems look for in applications.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "ai-rec-pdf-08",
+    "lectureId": "ai-recruiter",
+    "lectureTitle": "How to Deal with an AI Recruiter?",
+    "slide": "PDF Exercises — Q8",
+    "sourceOrigin": "pdf",
+    "type": "multiple-choice",
+    "question": "8. Which final statement is most persuasive for AI screening?",
+    "options": [
+      "a) “Because I need this job and I’ll work harder than anyone else.”",
+      "b) “Because I combine creativity with data-driven strategy, increasing engagement by 30% in my last role.”",
+      "c) “Because I am passionate about social media and I’ve always been good at it.”"
+    ],
+    "correctAnswer": "b) “Because I combine creativity with data-driven strategy, increasing engagement by 30% in my last role.”",
+    "explanation": "Combines keywords (creativity, data-driven strategy, engagement) and measurable achievement (30%).",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "ai-rec-exp-01",
+    "lectureId": "ai-recruiter",
+    "lectureTitle": "How to Deal with an AI Recruiter?",
+    "slide": "From Explanation — Page 1",
+    "sourceOrigin": "explanation",
+    "type": "true-false",
+    "question": "Unlike a human recruiter, an AI recruiter follows strict rules & algorithms and is not influenced by emotions.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswer": "True",
+    "explanation": "From Page 1: AI follows strict rules & algorithms and is not influenced by emotions.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "ai-rec-exp-02",
+    "lectureId": "ai-recruiter",
+    "lectureTitle": "How to Deal with an AI Recruiter?",
+    "slide": "From Explanation — Page 1",
+    "sourceOrigin": "explanation",
+    "type": "true-false",
+    "question": "AI recruiters can easily understand subtle explanations, humor, and long personal stories.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswer": "False",
+    "explanation": "From Page 1: It cannot understand subtle explanations or personal stories, and you should not use humor.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "ai-rec-exp-03",
+    "lectureId": "ai-recruiter",
+    "lectureTitle": "How to Deal with an AI Recruiter?",
+    "slide": "From Explanation — Page 1–2",
+    "sourceOrigin": "explanation",
+    "type": "true-false",
+    "question": "Even if the AI seems robotic, your answers are recorded and reviewed later by a human manager, so you must stay professional.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswer": "True",
+    "explanation": "From Page 1 (Dos #4): Stay professional. Your answers are recorded & reviewed later by a human manager.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "ai-rec-exp-04",
+    "lectureId": "ai-recruiter",
+    "lectureTitle": "How to Deal with an AI Recruiter?",
+    "slide": "From Explanation — Page 2",
+    "sourceOrigin": "explanation",
+    "type": "multiple-choice",
+    "question": "According to the lesson, the best answers in an AI interview hit the sweet spot of:",
+    "options": [
+      "a) Humor + personal stories + length",
+      "b) Keywords + metrics (numbers) + clarity",
+      "c) Slang + idioms + complex sentences",
+      "d) Vague adjectives + enthusiasm + casual tone"
+    ],
+    "correctAnswer": "b) Keywords + metrics (numbers) + clarity",
+    "explanation": "From Page 2: 'The best answers hit the sweet spot: keywords + metrics (numbers) + clarity'.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "ai-rec-exp-05",
+    "lectureId": "ai-recruiter",
+    "lectureTitle": "How to Deal with an AI Recruiter?",
+    "slide": "From Explanation — Page 1 (Dos #2)",
+    "sourceOrigin": "explanation",
+    "type": "multiple-choice",
+    "question": "If a job description asks for “project management,” what should you do for an AI recruiter?",
+    "options": [
+      "a) Avoid using that phrase so you don't sound repetitive",
+      "b) Make sure the exact term “project management” appears in your résumé or answers",
+      "c) Replace it with a long vague story about planning",
+      "d) Use slang or idioms instead"
+    ],
+    "correctAnswer": "b) Make sure the exact term “project management” appears in your résumé or answers",
+    "explanation": "From Page 1 (Dos #2): Match keywords — make sure the exact term appears in your résumé or answers.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "ai-rec-exp-06",
+    "lectureId": "ai-recruiter",
+    "lectureTitle": "How to Deal with an AI Recruiter?",
+    "slide": "From Explanation — Page 1–2 (Don'ts)",
+    "sourceOrigin": "explanation",
+    "type": "multiple-choice",
+    "question": "Which of the following is listed under 'Don'ts' when preparing for an AI interview?",
+    "options": [
+      "a) Use clear & simple language",
+      "b) Practice with simulations on online platforms",
+      "c) Use slang, idioms, humor, or long complex sentences",
+      "d) Provide specific examples, metrics, results & tools"
+    ],
+    "correctAnswer": "c) Use slang, idioms, humor, or long complex sentences",
+    "explanation": "From Page 1 (Don'ts): Don't use slang, idioms, long complex sentences, humor, or be vague/subjective.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "ai-rec-exp-07",
+    "lectureId": "ai-recruiter",
+    "lectureTitle": "How to Deal with an AI Recruiter?",
+    "slide": "From Explanation — Important Vocabulary",
+    "sourceOrigin": "explanation",
+    "type": "multiple-choice",
+    "question": "In the Important Vocabulary table, what does 'Algorithm' mean?",
+    "options": [
+      "a) An automated system that screens candidates",
+      "b) Set of rules a computer follows",
+      "c) An important word that triggers AI recognition",
+      "d) Quantitative measures of business numbers"
+    ],
+    "correctAnswer": "b) Set of rules a computer follows",
+    "explanation": "Vocabulary table (Page 4): Algorithm = set of rules a computer follows.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "ai-rec-exp-08",
+    "lectureId": "ai-recruiter",
+    "lectureTitle": "How to Deal with an AI Recruiter?",
+    "slide": "From Explanation — Important Vocabulary",
+    "sourceOrigin": "explanation",
+    "type": "multiple-choice",
+    "question": "In the Important Vocabulary table, what does 'Metrics' mean?",
+    "options": [
+      "a) Unclear or indirect explanations",
+      "b) Set of rules a computer follows",
+      "c) Quantitative measures that show important information about your business numbers, data, profit margin, cost, etc.",
+      "d) Informal idioms used in interviews"
+    ],
+    "correctAnswer": "c) Quantitative measures that show important information about your business numbers, data, profit margin, cost, etc.",
+    "explanation": "Vocabulary table (Page 4): Metrics = quantitative measures that show important information about your business numbers...",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "ai-rec-exp-09",
+    "lectureId": "ai-recruiter",
+    "lectureTitle": "How to Deal with an AI Recruiter?",
+    "slide": "From Explanation — Important Vocabulary",
+    "sourceOrigin": "explanation",
+    "type": "multiple-choice",
+    "question": "In the Important Vocabulary table, what does 'Subtle' mean?",
+    "options": [
+      "a) Clear and direct",
+      "b) Unclear",
+      "c) Automated",
+      "d) Measurable"
+    ],
+    "correctAnswer": "b) Unclear",
+    "explanation": "Vocabulary table (Page 4): Subtle = unclear.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "ai-rec-exp-10",
+    "lectureId": "ai-recruiter",
+    "lectureTitle": "How to Deal with an AI Recruiter?",
+    "slide": "From Explanation — Important Vocabulary",
+    "sourceOrigin": "explanation",
+    "type": "multiple-choice",
+    "question": "In the Important Vocabulary table, what is a 'Keyword'?",
+    "options": [
+      "a) An automated system that screens candidates",
+      "b) An important word that triggers AI recognition",
+      "c) A personal story about teamwork",
+      "d) A casual phrase used on social media"
+    ],
+    "correctAnswer": "b) An important word that triggers AI recognition",
+    "explanation": "Vocabulary table (Page 4): Keyword = important word that triggers AI recognition.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-pdf-01",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Questions — Page 8 (Q1)",
+    "sourceOrigin": "pdf",
+    "type": "multiple-choice",
+    "question": "1-What should you NOT do to prepare for an interview?",
+    "options": [
+      "A. Research the company.",
+      "B. Learn the company's concerns and problems.",
+      "C. Practice top interview questions and answers.",
+      "D. Memorize key answers to interview questions."
+    ],
+    "correctAnswer": "D. Memorize key answers to interview questions.",
+    "explanation": "Answer Key (Page 11): 1. d",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-pdf-02",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Questions — Page 8 (Q2)",
+    "sourceOrigin": "pdf",
+    "type": "multiple-choice",
+    "question": "2-Other than your responses, you need also to pay close attention to:",
+    "options": [
+      "a) Your body language.",
+      "b) Your eye contact.",
+      "c) Both a and b."
+    ],
+    "correctAnswer": "c) Both a and b.",
+    "explanation": "Answer Key (Page 11): 2. c",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-pdf-03",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Questions — Page 8 (Q3)",
+    "sourceOrigin": "pdf",
+    "type": "multiple-choice",
+    "question": "3-What’s the safest thing to wear to an interview?",
+    "options": [
+      "a) A suit.",
+      "b) A collared shirt and khakis.",
+      "c) A comfortable t-shirt and jeans.",
+      "d) The company’s dress code"
+    ],
+    "correctAnswer": "d) The company’s dress code",
+    "explanation": "Answer Key (Page 11): 3. d",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-pdf-04",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Questions — Page 8 (Q4)",
+    "sourceOrigin": "pdf",
+    "type": "multiple-choice",
+    "question": "4-During the interview, where should you focus your eyes?",
+    "options": [
+      "a) On the interviewer's eyes.",
+      "b) Somewhere around the end of the interviewer's nose.",
+      "C) On the floor."
+    ],
+    "correctAnswer": "a) On the interviewer's eyes.",
+    "explanation": "Answer Key (Page 11): 4. a",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-pdf-05",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Questions — Page 8 (Q5)",
+    "sourceOrigin": "pdf",
+    "type": "multiple-choice",
+    "question": "5- What should you do with your hands?",
+    "options": [
+      "a) Fold them together in your lap.",
+      "b) Wave them around expressively as you speak.",
+      "c) Sit on them."
+    ],
+    "correctAnswer": "a) Fold them together in your lap.",
+    "explanation": "Answer Key (Page 11): 5. a",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-pdf-06",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Questions — Page 8 (Q6)",
+    "sourceOrigin": "pdf",
+    "type": "multiple-choice",
+    "question": "6-Should you smile at the interviewer?",
+    "options": [
+      "a) Yes, as much as possible.",
+      "b) No - you want to appear serious and responsible.",
+      "c) Occasionally."
+    ],
+    "correctAnswer": "c) Occasionally.",
+    "explanation": "Answer Key (Page 11): 6. c",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-pdf-07",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Questions — Page 9 (Q7)",
+    "sourceOrigin": "pdf",
+    "type": "multiple-choice",
+    "question": "7. A ______allows potential employers to see if you meet the minimum qualifications for the job.",
+    "options": [
+      "a) Screening interview",
+      "b) Group interview",
+      "c) Stress interview"
+    ],
+    "correctAnswer": "a) Screening interview",
+    "explanation": "Answer Key (Page 11): 7. a",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-pdf-08",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Questions — Page 9 (Q8)",
+    "sourceOrigin": "pdf",
+    "type": "multiple-choice",
+    "question": "8-Should you bring up pay in a job interview?",
+    "options": [
+      "a) Of course. It's got to come up at some point in time. Why not now?",
+      "b) Its better if you don't bring it up until the interviewer mentions it."
+    ],
+    "correctAnswer": "b) Its better if you don't bring it up until the interviewer mentions it.",
+    "explanation": "Answer Key (Page 11): 8. b",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-pdf-09",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Questions — Page 9 (Q9)",
+    "sourceOrigin": "pdf",
+    "type": "multiple-choice",
+    "question": "9. What is the best way to greet the person interviewing you?",
+    "options": [
+      "a) A hug and a kiss on the cheek, just as you would greet a close relative.",
+      "b) A firm handshake.",
+      "c) A hesitant wave from a distance of 15 feet."
+    ],
+    "correctAnswer": "b) A firm handshake.",
+    "explanation": "Answer Key (Page 11): 9. b",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-pdf-10",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Questions — Page 9 (Q10)",
+    "sourceOrigin": "pdf",
+    "type": "multiple-choice",
+    "question": "10. Your job interview is scheduled for 9 a.m. What time should you arrive?",
+    "options": [
+      "a) 1 minute before the interview begins.",
+      "b) 30 minutes before the interview begins.",
+      "c) 45 minutes before the interview begins.",
+      "d) 10 minutes before the interview begins."
+    ],
+    "correctAnswer": "d) 10 minutes before the interview begins.",
+    "explanation": "Answer Key (Page 11): 10. d",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-pdf-11",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Questions — Page 9 (Q11)",
+    "sourceOrigin": "pdf",
+    "type": "multiple-choice",
+    "question": "11. You’re asked a really difficult question. You don’t know the answer off the top of your head, so you:",
+    "options": [
+      "a) Answer, “That’s a tough question. I’m really not sure.”",
+      "b) Say the first thing that comes to mind.",
+      "c) Take a deep breath and think of an answer while paraphrasing the question."
+    ],
+    "correctAnswer": "c) Take a deep breath and think of an answer while paraphrasing the question.",
+    "explanation": "Answer Key (Page 11): 11. c",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-pdf-12",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Questions — Page 9 (Q12)",
+    "sourceOrigin": "pdf",
+    "type": "multiple-choice",
+    "question": "12. You’re asked what your biggest weakness is. How do you answer?",
+    "options": [
+      "a) “I can sometimes be disorganized. I have been trying to become more organized by creating a calendar for myself and categorizing things in folders. So far, these methods seem to be working.”",
+      "b) “Honestly, I don’t really have one.”",
+      "c) “I’m a perfectionist. As a result, I often work very hard, perhaps even too hard. I’m usually at the office for more hours than the average employee.”"
+    ],
+    "correctAnswer": "a) “I can sometimes be disorganized. I have been trying to become more organized by creating a calendar for myself and categorizing things in folders. So far, these methods seem to be working.”",
+    "explanation": "Answer Key (Page 11): 12. a",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-pdf-13",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Questions — Page 10 (Q13)",
+    "sourceOrigin": "pdf",
+    "type": "multiple-choice",
+    "question": "13. Your interviewer asks you what you think about your previous boss. You didn’t get along with your previous boss. You answer:",
+    "options": [
+      "a) “He was a good leader and really kept the team focused and on-task.”",
+      "b) “He was alright, but we weren’t that close.”",
+      "c) “We didn’t exactly get along because he made a lot of impossible demands and was constantly on the phone.”"
+    ],
+    "correctAnswer": "a) “He was a good leader and really kept the team focused and on-task.”",
+    "explanation": "Answer Key (Page 11): 13. a",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-pdf-14",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Questions — Page 10 (Q14)",
+    "sourceOrigin": "pdf",
+    "type": "multiple-choice",
+    "question": "14. Your interviewer asks you what your greatest strengths are. How do you respond?",
+    "options": [
+      "a) By listing five or ten qualities you think are your best ones.",
+      "b) Give two or three strengths and concrete examples of them.",
+      "c) Say all the qualities and requirements that were listed on the job description."
+    ],
+    "correctAnswer": "b) Give two or three strengths and concrete examples of them.",
+    "explanation": "Answer Key (Page 11): 14. b",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-pdf-15",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Questions — Page 10 (Q15)",
+    "sourceOrigin": "pdf",
+    "type": "multiple-choice",
+    "question": "15. The purpose of an interview is:",
+    "options": [
+      "a) To match employees with the employer that best suits them, and vice versa.",
+      "b) For the job candidate to talk about his achievements.",
+      "c) For the employer to test the interviewee by asking tricky questions"
+    ],
+    "correctAnswer": "a) To match employees with the employer that best suits them, and vice versa.",
+    "explanation": "Answer Key (Page 11): 15. a",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-pdf-16",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Questions — Page 10 (Q16)",
+    "sourceOrigin": "pdf",
+    "type": "multiple-choice",
+    "question": "16. What should you do research on before the interview?",
+    "options": [
+      "a) The company you’re interviewing for.",
+      "b) The industry you hope to work in.",
+      "c) Both a and b."
+    ],
+    "correctAnswer": "a) The company you’re interviewing for.",
+    "explanation": "Answer Key (Page 11): 16. a",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-pdf-17",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Questions — Page 10 (Q17)",
+    "sourceOrigin": "pdf",
+    "type": "multiple-choice",
+    "question": "17. If you’re asked to discuss your current boss, whom you dislike, you should tell the truth about him",
+    "options": [
+      "a. True",
+      "b. False",
+      "c. None of the above"
+    ],
+    "correctAnswer": "b. False",
+    "explanation": "Answer Key (Page 11): 17. b",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-pdf-18",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Questions — Page 10 (Q18)",
+    "sourceOrigin": "pdf",
+    "type": "multiple-choice",
+    "question": "18. Which of the following is Not one of the suggested strategies for preparing for your job interview?",
+    "options": [
+      "a) Conduct research on the company/industry",
+      "b) Prepare answers to possible interview questions",
+      "c) Plan to ask about salary and benefits at the beginning of the interview",
+      "d) All of the above."
+    ],
+    "correctAnswer": "c) Plan to ask about salary and benefits at the beginning of the interview",
+    "explanation": "Answer Key (Page 11): 18. c",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-pdf-19",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Questions — Page 11 (Q19)",
+    "sourceOrigin": "pdf",
+    "type": "true-false",
+    "question": "19. Wear your best perfume or after-shave to the interview.",
+    "options": [
+      "a) True",
+      "b) False"
+    ],
+    "correctAnswer": "b) False",
+    "explanation": "Answer Key (Page 11): 19. b",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-pdf-20",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Questions — Page 11 (Q20)",
+    "sourceOrigin": "pdf",
+    "type": "multiple-choice",
+    "question": "20. When asked about pay never give a fixed number always give a range.",
+    "options": [
+      "a) True",
+      "b) False",
+      "c) None of the above."
+    ],
+    "correctAnswer": "a) True",
+    "explanation": "Answer Key (Page 11): 20. a",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-assign-01",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Assignment 1 — Page 12 (Q1)",
+    "sourceOrigin": "pdf",
+    "type": "true-false",
+    "question": "1- A job interview is mainly an opportunity for the employer to talk about the company.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswer": "False",
+    "explanation": "Page 1: A job interview is your chance to show an employer what he or she will get if you're hired.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-assign-02",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Assignment 1 — Page 12 (Q2)",
+    "sourceOrigin": "pdf",
+    "type": "true-false",
+    "question": "2-A screening interview is usually conducted by someone from human resources.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswer": "True",
+    "explanation": "Page 1: Screening interview = an interview with someone in human resources.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-assign-03",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Assignment 1 — Page 12 (Q3)",
+    "sourceOrigin": "pdf",
+    "type": "true-false",
+    "question": "3- In a screening interview, the interviewer’s main goal is to test your personality.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswer": "False",
+    "explanation": "Page 1: Screening interview verifies resume info & minimum qualifications. Selection interview checks personality.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-assign-04",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Assignment 1 — Page 12 (Q4)",
+    "sourceOrigin": "pdf",
+    "type": "true-false",
+    "question": "4-The selection interview focuses on whether the candidate fits the company culture.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswer": "True",
+    "explanation": "Page 2: Selection interview checks if you have the personality necessary to 'fit in'.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-assign-05",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Assignment 1 — Page 12 (Q5)",
+    "sourceOrigin": "pdf",
+    "type": "true-false",
+    "question": "5-In a group interview, candidates are interviewed one by one in separate rooms.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswer": "False",
+    "explanation": "Page 2: A group interview is an interview with several job candidates at once.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-assign-06",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Assignment 1 — Page 12 (Q6)",
+    "sourceOrigin": "pdf",
+    "type": "true-false",
+    "question": "6- Group interviews help employers identify leadership and teamwork skills.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswer": "True",
+    "explanation": "Page 2: Tries to separate leaders from followers & find out if you are a 'Team player'.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-assign-07",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Assignment 1 — Page 12 (Q7)",
+    "sourceOrigin": "pdf",
+    "type": "true-false",
+    "question": "7-A panel interview involves being interviewed by several people at the same time.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswer": "True",
+    "explanation": "Page 2: Candidate is interviewed by several people at once.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-assign-08",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Assignment 1 — Page 12 (Q8)",
+    "sourceOrigin": "pdf",
+    "type": "true-false",
+    "question": "8-During a panel interview, it is best to focus your eye contact on only one interviewer.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswer": "False",
+    "explanation": "Page 2: Make eye contact with each member of the panel as you answer the questions.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-assign-09",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Assignment 1 — Page 12 (Q9)",
+    "sourceOrigin": "pdf",
+    "type": "true-false",
+    "question": "9- Stress interviews aim to evaluate what the candidate answers rather than how they answer.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswer": "False",
+    "explanation": "Page 3: To determine how the job candidate answers, but not what the candidate answers.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-assign-10",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Assignment 1 — Page 12 (Q10)",
+    "sourceOrigin": "pdf",
+    "type": "true-false",
+    "question": "10-Asking strange or rapid-fire questions is common in stress interviews.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswer": "True",
+    "explanation": "Page 3: Interviewer asks questions so quickly or asks weird questions.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-assign-11",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Assignment 1 — Page 12 (Q11)",
+    "sourceOrigin": "pdf",
+    "type": "true-false",
+    "question": "11-Researching the employer should be done after choosing interview clothes.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswer": "False",
+    "explanation": "Page 3 Note: Gather information about the employer BEFORE you begin to think about how you will dress.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-assign-12",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Assignment 1 — Page 12 (Q12)",
+    "sourceOrigin": "pdf",
+    "type": "true-false",
+    "question": "12- Rehearsing interview answers word-for-word makes you appear more confident.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswer": "False",
+    "explanation": "Page 3: Rehearse, not exactly on what you will say, but how you will say it.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-assign-13",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Assignment 1 — Page 12 (Q13)",
+    "sourceOrigin": "pdf",
+    "type": "true-false",
+    "question": "13- Practicing in front of a video camera can help improve body language and eye contact.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswer": "True",
+    "explanation": "Page 3: A great method is to rehearse in front of a video camera.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-assign-14",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Assignment 1 — Page 12 (Q14)",
+    "sourceOrigin": "pdf",
+    "type": "true-false",
+    "question": "14- It is recommended to dress more casually than the employees at the workplace.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswer": "False",
+    "explanation": "Page 4: Match your dress to employees in the workplace and probably take it up a notch.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-assign-15",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Assignment 1 — Page 12 (Q15)",
+    "sourceOrigin": "pdf",
+    "type": "true-false",
+    "question": "15- Heavy perfume or strong scents are advised to make a strong impression.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswer": "False",
+    "explanation": "Page 4: Perfume should be avoided as some people find certain scents offensive.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-assign-16",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Assignment 1 — Page 12 (Q16)",
+    "sourceOrigin": "pdf",
+    "type": "true-false",
+    "question": "16- Arriving exactly one minute before the interview is considered ideal.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswer": "False",
+    "explanation": "Page 4: Arriving 1 minute might not give you enough time to get settled; arrive at least 10 minutes early.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-assign-17",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Assignment 1 — Page 12 (Q17)",
+    "sourceOrigin": "pdf",
+    "type": "true-false",
+    "question": "17-Waiting for the interviewer to offer a handshake first helps avoid awkwardness.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswer": "True",
+    "explanation": "Page 5: Wait for the interviewer to offer his hand first, because nothing is as awkward as having it not returned.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-assign-18",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Assignment 1 — Page 12 (Q18)",
+    "sourceOrigin": "pdf",
+    "type": "true-false",
+    "question": "18- Folding your arms across your chest is a sign of open and inviting body language.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswer": "False",
+    "explanation": "Page 5: Don't fold arms across your chest. Resting hands casually in your lap is more inviting.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-assign-19",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Assignment 1 — Page 12 (Q19)",
+    "sourceOrigin": "pdf",
+    "type": "true-false",
+    "question": "19- Pausing briefly before answering difficult questions can improve your response.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswer": "True",
+    "explanation": "Page 5: Pause before you answer — your answers will seem less rehearsed and it gives you a chance to collect your thoughts.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-assign-20",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "PDF Assignment 1 — Page 12 (Q20)",
+    "sourceOrigin": "pdf",
+    "type": "true-false",
+    "question": "20- When discussing salary expectations, giving a range is better than stating one fixed number.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswer": "True",
+    "explanation": "Page 6: Always give a range, not an exact number.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-exp-01",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "From Explanation — Page 1",
+    "sourceOrigin": "explanation",
+    "type": "multiple-choice",
+    "question": "Which of the following is NOT one of the 5 basic types of job interviews listed in the lesson?",
+    "options": [
+      "a) Screening interview",
+      "b) Panel interview",
+      "c) Stress interview",
+      "d) Exit interview"
+    ],
+    "correctAnswer": "d) Exit interview",
+    "explanation": "The 5 basic types (Page 1) are: Screening, Selection, Group, Panel, and Stress.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-exp-02",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "From Explanation — Page 2",
+    "sourceOrigin": "explanation",
+    "type": "multiple-choice",
+    "question": "According to the lesson, what is the single best advice to pass a Group interview?",
+    "options": [
+      "a) Speak faster than other candidates",
+      "b) Act naturally",
+      "c) Memorize your answers word-for-word",
+      "d) Ask about salary immediately"
+    ],
+    "correctAnswer": "b) Act naturally",
+    "explanation": "Page 2 (Group interview - To pass it): 'There is nothing more to do than act naturally.'",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-exp-03",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "From Explanation — Page 2",
+    "sourceOrigin": "explanation",
+    "type": "multiple-choice",
+    "question": "Which three actions are recommended to pass a Panel interview?",
+    "options": [
+      "a) Speak loudly, fold arms, focus on the senior member only",
+      "b) Remain calm, establish rapport with each member, and make eye contact with each member",
+      "c) Arrive 30 minutes early, wear perfume, and list 10 strengths",
+      "d) Skip tough questions, give an exact salary, and criticize old bosses"
+    ],
+    "correctAnswer": "b) Remain calm, establish rapport with each member, and make eye contact with each member",
+    "explanation": "Page 2 (Panel interview - To pass it): 1- Remain calm, 2- Establish rapport with each member, 3- Make eye contact with each member.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-exp-04",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "From Explanation — Page 4 (Timing)",
+    "sourceOrigin": "explanation",
+    "type": "multiple-choice",
+    "question": "What does the lesson say about arriving 30 minutes prior to the job interview?",
+    "options": [
+      "a) It is the minimum required time",
+      "b) It is unnecessary",
+      "c) It is ideal for every candidate",
+      "d) It is considered late"
+    ],
+    "correctAnswer": "b) It is unnecessary",
+    "explanation": "Page 4 (Timing): 'Arriving 30 minutes prior to the interview is unnecessary.' Arrive at least 10 minutes early.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-exp-05",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "From Explanation — Page 5 (Rapport)",
+    "sourceOrigin": "explanation",
+    "type": "multiple-choice",
+    "question": "When does establishing rapport with the interviewer begin?",
+    "options": [
+      "a) When discussing salary",
+      "b) After the first tough question",
+      "c) The instant you walk in the door",
+      "d) At the end of the interview"
+    ],
+    "correctAnswer": "c) The instant you walk in the door",
+    "explanation": "Page 5 (Section E): 'You must establish rapport with the person interviewing you. That begins the instant you walk in the door.'",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-exp-06",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "From Explanation — Page 5 (Answer Questions)",
+    "sourceOrigin": "explanation",
+    "type": "multiple-choice",
+    "question": "In Section G (How to Answer questions), why should you pause before answering a question?",
+    "options": [
+      "a) To force the interviewer to repeat the question",
+      "b) So your answers seem less rehearsed and you get a chance to collect your thoughts",
+      "c) To check notes on your phone",
+      "d) To shorten the interview"
+    ],
+    "correctAnswer": "b) So your answers seem less rehearsed and you get a chance to collect your thoughts",
+    "explanation": "Page 5 (Section G): 'Your answers will seem less rehearsed and it will give you a chance to collect your thoughts.'",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-exp-07",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "From Explanation — Page 6 (Money Questions)",
+    "sourceOrigin": "explanation",
+    "type": "multiple-choice",
+    "question": "Why should you give a salary range rather than an exact number?",
+    "options": [
+      "a) So the interviewer doesn't think you are prepared",
+      "b) To keep from pricing yourself out of a job or seeming like a cheap commodity",
+      "c) Because exact numbers are illegal in interviews",
+      "d) To avoid researching what others earn"
+    ],
+    "correctAnswer": "b) To keep from pricing yourself out of a job or seeming like a cheap commodity",
+    "explanation": "Page 6: Gives you room so the employer neither thinks they can't afford you nor thinks you are a cheap commodity.",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-exp-08",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "From Explanation — Page 7 (Strengths)",
+    "sourceOrigin": "explanation",
+    "type": "multiple-choice",
+    "question": "Why is it important to expound on your strengths rather than simply listing them?",
+    "options": [
+      "a) It makes your answer concrete and memorable",
+      "b) It fills up time so fewer questions are asked",
+      "c) It hides your weaknesses",
+      "d) It replaces the need for a résumé"
+    ],
+    "correctAnswer": "a) It makes your answer concrete and memorable",
+    "explanation": "Page 7: 'It's important to expound on your strengths as this makes your answer concrete and memorable.'",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-exp-09",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "From Explanation — Page 4 (Dress Code)",
+    "sourceOrigin": "explanation",
+    "type": "true-false",
+    "question": "If the workplace dress is very casual, women should wear skirts and blouses or pants and shirts.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctAnswer": "True",
+    "explanation": "Page 4 (Section C): 'If dress is very casual, wear pants and shirts or skirts and blouses (Women).'",
+    "hasVerifiedAnswer": true
+  },
+  {
+    "id": "job-int-exp-10",
+    "lectureId": "job-interviewing",
+    "lectureTitle": "Job Interviewing",
+    "slide": "From Explanation — Page 7 (After the Interview)",
+    "sourceOrigin": "explanation",
+    "type": "multiple-choice",
+    "question": "What should you do after completing a job interview (Section H)?",
+    "options": [
+      "a) Forget about it and never review your performance",
+      "b) Learn from your experience and think through what you did well and what you could have done better",
+      "c) Call HR immediately to ask for a higher salary",
+      "d) Speak negatively about the panel"
+    ],
+    "correctAnswer": "b) Learn from your experience and think through what you did well and what you could have done better",
+    "explanation": "Page 7 (Section H): Learn from your experience; think through what you did well and what you could have done better.",
+    "hasVerifiedAnswer": true
+  }
+];
+
+// Append After Mid Questions to the master question bank
+AFTER_MID_QUESTIONS_DATA.forEach(q => QUESTIONS_DATA.push(q));
+
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { LECTURES_DATA, QUESTIONS_DATA };
 }

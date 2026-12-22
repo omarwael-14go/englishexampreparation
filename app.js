@@ -23,7 +23,7 @@ const App = (function() {
     practiceIsChecked: false,
 
     // Exam State
-    examScope: 'all',
+    examScope: 'after-mid-all',
     examQuestions: [],
     examCurrentIndex: 0,
     examUserAnswers: {}, // { qId: answer }
@@ -53,11 +53,12 @@ const App = (function() {
     loadProgress();
     bindKeyboardEvents();
     renderHomeStats();
+    renderAfterMidCards();
     renderLectureCards();
     renderMidtermCards();
     renderHomeMissedSection();
-    initPracticeQuestions('all');
-    initFlashcardQuestions('all');
+    initPracticeQuestions('after-mid-all');
+    initFlashcardQuestions('after-mid-all');
     renderQuickReview();
   }
 
@@ -159,7 +160,9 @@ const App = (function() {
     }
     updateGlobalProgressUI();
     renderHomeStats();
+    renderAfterMidCards();
     renderLectureCards();
+    renderMidtermCards();
   }
 
   function updateGlobalProgressUI() {
@@ -185,8 +188,10 @@ const App = (function() {
     const missed = getMissedQuestions();
     const navMissed = document.getElementById('navMissedCount');
     const homeMissedBtn = document.getElementById('homeMissedCountBtn');
+    const revMissedTab = document.getElementById('revMissedTabCount');
     if (navMissed) navMissed.textContent = missed.length;
     if (homeMissedBtn) homeMissedBtn.textContent = missed.length;
+    if (revMissedTab) revMissedTab.textContent = missed.length;
     renderHomeMissedSection();
   }
 
@@ -216,6 +221,7 @@ const App = (function() {
     // View specific activations
     if (viewName === 'home') {
       renderHomeStats();
+      renderAfterMidCards();
       renderLectureCards();
       renderMidtermCards();
       renderHomeMissedSection();
@@ -236,6 +242,133 @@ const App = (function() {
   function renderHomeStats() {
     const totalEl = document.getElementById('homeTotalQuestions');
     if (totalEl) totalEl.textContent = QUESTIONS_DATA.length;
+  }
+
+  function getQuestionsByScope(scope) {
+    if (scope === 'after-mid-all') {
+      return QUESTIONS_DATA.filter(q => q.lectureId === 'ai-recruiter' || q.lectureId === 'job-interviewing');
+    }
+    if (scope === 'ai-recruiter-pdf') {
+      return QUESTIONS_DATA.filter(q => q.lectureId === 'ai-recruiter' && q.sourceOrigin === 'pdf');
+    }
+    if (scope === 'ai-recruiter-exp') {
+      return QUESTIONS_DATA.filter(q => q.lectureId === 'ai-recruiter' && q.sourceOrigin === 'explanation');
+    }
+    if (scope === 'job-interviewing-pdf') {
+      return QUESTIONS_DATA.filter(q => q.lectureId === 'job-interviewing' && q.sourceOrigin === 'pdf');
+    }
+    if (scope === 'job-interviewing-exp') {
+      return QUESTIONS_DATA.filter(q => q.lectureId === 'job-interviewing' && q.sourceOrigin === 'explanation');
+    }
+    if (scope === 'all') {
+      return QUESTIONS_DATA.filter(q =>
+        !q.lectureId.startsWith('midterm-exam-') &&
+        q.lectureId !== 'ai-recruiter' &&
+        q.lectureId !== 'job-interviewing'
+      );
+    }
+    if (scope === 'midterm-all') {
+      return QUESTIONS_DATA.filter(q => q.lectureId.startsWith('midterm-exam-'));
+    }
+    if (scope === 'missed-all' || (scope && scope.startsWith('missed-'))) {
+      const sec = scope.replace('missed-', '');
+      let missed = getMissedQuestions();
+      if (sec !== 'all') {
+        missed = missed.filter(q => q.lectureId === sec);
+      }
+      return missed;
+    }
+    return QUESTIONS_DATA.filter(q => q.lectureId === scope);
+  }
+
+  function renderAfterMidCards() {
+    const container = document.getElementById('afterMidCardsContainer');
+    if (!container || typeof AFTER_MID_LECTURES_DATA === 'undefined') return;
+
+    container.innerHTML = '';
+
+    AFTER_MID_LECTURES_DATA.forEach(lec => {
+      const allQs = QUESTIONS_DATA.filter(q => q.lectureId === lec.id);
+      const pdfQs = allQs.filter(q => q.sourceOrigin === 'pdf');
+      const expQs = allQs.filter(q => q.sourceOrigin === 'explanation');
+
+      const totalQ = allQs.length;
+      const completedQ = allQs.filter(q => state.progress[q.id] && state.progress[q.id].answered).length;
+      const pdfDone = pdfQs.filter(q => state.progress[q.id] && state.progress[q.id].answered).length;
+      const expDone = expQs.filter(q => state.progress[q.id] && state.progress[q.id].answered).length;
+
+      const pct = totalQ > 0 ? Math.round((completedQ / totalQ) * 100) : 0;
+      const isComplete = pct === 100;
+
+      const card = document.createElement('div');
+      card.className = 'after-mid-card';
+      card.innerHTML = `
+        <div class="lecture-card-top">
+          <div style="display:flex; align-items:center; gap:0.45rem;">
+            <span class="lecture-badge">${escapeHtml(lec.badge)}</span>
+            <span class="pill-category">${escapeHtml(lec.category)}</span>
+          </div>
+          <span class="lecture-q-count">${totalQ} Questions</span>
+        </div>
+        <h3 class="lecture-card-title">${escapeHtml(lec.title)}</h3>
+        <p class="lecture-card-desc">${escapeHtml(lec.shortDesc)}</p>
+
+        <div class="source-split-row">
+          <div class="source-split-item">
+            <span class="source-split-label">PDF Questions</span>
+            <span class="source-split-val">${pdfDone}/${pdfQs.length}</span>
+          </div>
+          <div class="source-split-divider"></div>
+          <div class="source-split-item">
+            <span class="source-split-label">From Explanation</span>
+            <span class="source-split-val">${expDone}/${expQs.length}</span>
+          </div>
+        </div>
+
+        <div class="lecture-card-progress">
+          <div class="progress-label-row">
+            <span>Overall: ${completedQ}/${totalQ}</span>
+            <span>${pct}%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill ${isComplete ? 'complete' : ''}" style="width: ${pct}%"></div>
+          </div>
+        </div>
+
+        <div class="after-mid-actions-grid">
+          <button class="btn-card-practice" onclick="App.startPracticeLecture('${lec.id}-pdf')">
+            PDF Questions (${pdfQs.length})
+          </button>
+          <button class="btn-card-sub" onclick="App.startPracticeLecture('${lec.id}-exp')">
+            Explanation (${expQs.length})
+          </button>
+          <button class="btn-card-sub" onclick="App.startPracticeLecture('${lec.id}')" title="Practice both PDF and Explanation together">
+            All (${totalQ})
+          </button>
+          <button class="btn-card-sub" onclick="App.startExamScope('${lec.id}')" title="Take Exam">
+            Exam
+          </button>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function scrollToAfterMid() {
+    navigateTo('home');
+    setTimeout(() => {
+      const el = document.getElementById('afterMidSection');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+  }
+
+  function switchRevisionTab(tabName, btnEl) {
+    document.querySelectorAll('#revisionTabs .seg-tab').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+
+    document.querySelectorAll('.revision-panel').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById(`rev-panel-${tabName}`);
+    if (target) target.classList.add('active');
   }
 
   function renderLectureCards() {
@@ -421,8 +554,7 @@ const App = (function() {
     if (missed.length === 0) {
       container.innerHTML = `
         <div class="missed-empty-box">
-          <div class="missed-empty-icon">🎉</div>
-          <h4 style="font-size: 1.05rem; font-weight: 700; color: var(--emerald-primary); margin-bottom: 0.35rem;">Zero Missed Questions!</h4>
+          <h4 style="font-size: 1.05rem; font-weight: 700; color: var(--emerald-primary); margin-bottom: 0.35rem;">Zero Missed Questions</h4>
           <p style="font-size: 0.85rem; color: var(--text-secondary); max-width: 520px; margin: 0 auto;">
             You currently have no mistakes recorded. Any question you answer incorrectly during practice or exams will be collected here automatically with its exact section origin.
           </p>
@@ -520,7 +652,7 @@ const App = (function() {
         <div class="review-card-top">
           <div style="display:flex; gap: 0.5rem; align-items:center; flex-wrap: wrap;">
             <span class="pill-lecture" style="border-color: rgba(244, 63, 94, 0.4); color: #FCA5A5;">
-              📍 Section: ${escapeHtml(q.lectureTitle)}
+              Section: ${escapeHtml(q.lectureTitle)}
             </span>
             <span class="pill-slide">${escapeHtml(q.slide)}</span>
             <span class="pill-type">${escapeHtml(formatQuestionType(q.type))}</span>
@@ -623,19 +755,12 @@ const App = (function() {
   // PRACTICE MODE LOGIC
   // ==========================================
   function initPracticeQuestions(lectureId) {
-    if (lectureId === 'all') {
-      state.practiceQuestions = QUESTIONS_DATA.filter(q => !q.lectureId.startsWith('midterm-exam-'));
-    } else if (lectureId === 'midterm-all') {
-      state.practiceQuestions = QUESTIONS_DATA.filter(q => q.lectureId.startsWith('midterm-exam-'));
-    } else if (lectureId === 'missed-all' || lectureId.startsWith('missed-')) {
-      const sec = lectureId.replace('missed-', '');
-      let missed = getMissedQuestions();
-      if (sec !== 'all') {
-        missed = missed.filter(q => q.lectureId === sec);
-      }
-      state.practiceQuestions = missed.length > 0 ? missed : QUESTIONS_DATA.filter(q => !q.lectureId.startsWith('midterm-exam-'));
+    state.practiceLectureId = lectureId;
+    const qs = getQuestionsByScope(lectureId);
+    if ((lectureId === 'missed-all' || lectureId.startsWith('missed-')) && qs.length === 0) {
+      state.practiceQuestions = getQuestionsByScope('all');
     } else {
-      state.practiceQuestions = QUESTIONS_DATA.filter(q => q.lectureId === lectureId);
+      state.practiceQuestions = qs;
     }
     state.practiceCurrentIndex = 0;
     state.practiceSelectedAnswer = null;
@@ -651,9 +776,7 @@ const App = (function() {
 
   function resetCurrentLecturePractice() {
     const lectureId = state.practiceLectureId;
-    const questionsToReset = lectureId === 'all' 
-      ? QUESTIONS_DATA 
-      : QUESTIONS_DATA.filter(q => q.lectureId === lectureId);
+    const questionsToReset = getQuestionsByScope(lectureId);
 
     questionsToReset.forEach(q => {
       delete state.progress[q.id];
@@ -684,12 +807,26 @@ const App = (function() {
     const lectureBreadcrumb = document.getElementById('practiceCurrentLectureBreadcrumb');
     const pillLecture = document.getElementById('practicePillLecture');
     const pillSlide = document.getElementById('practicePillSlide');
+    const pillSource = document.getElementById('practicePillSource');
     const pillType = document.getElementById('practicePillType');
     const counter = document.getElementById('practiceQCounter');
 
     if (lectureBreadcrumb) lectureBreadcrumb.textContent = q.lectureTitle;
     if (pillLecture) pillLecture.textContent = q.lectureTitle;
     if (pillSlide) pillSlide.textContent = q.slide;
+    if (pillSource) {
+      if (q.sourceOrigin === 'pdf') {
+        pillSource.style.display = 'inline-flex';
+        pillSource.textContent = 'PDF Original';
+        pillSource.className = 'pill-source pdf-orig';
+      } else if (q.sourceOrigin === 'explanation') {
+        pillSource.style.display = 'inline-flex';
+        pillSource.textContent = 'From Explanation';
+        pillSource.className = 'pill-source from-exp';
+      } else {
+        pillSource.style.display = 'none';
+      }
+    }
     if (pillType) pillType.textContent = formatQuestionType(q.type);
     if (counter) counter.textContent = `Question ${state.practiceCurrentIndex + 1} of ${state.practiceQuestions.length}`;
 
@@ -1104,13 +1241,7 @@ const App = (function() {
   }
 
   function startExam() {
-    if (state.examScope === 'all') {
-      state.examQuestions = QUESTIONS_DATA.filter(q => !q.lectureId.startsWith('midterm-exam-'));
-    } else if (state.examScope === 'midterm-all') {
-      state.examQuestions = QUESTIONS_DATA.filter(q => q.lectureId.startsWith('midterm-exam-'));
-    } else {
-      state.examQuestions = QUESTIONS_DATA.filter(q => q.lectureId === state.examScope);
-    }
+    state.examQuestions = getQuestionsByScope(state.examScope);
 
     state.examCurrentIndex = 0;
     state.examUserAnswers = {};
@@ -1468,13 +1599,7 @@ const App = (function() {
   // ==========================================
   function initFlashcardQuestions(lectureId) {
     state.flashcardLectureId = lectureId;
-    if (lectureId === 'all') {
-      state.flashcardQuestions = QUESTIONS_DATA.filter(q => !q.lectureId.startsWith('midterm-exam-'));
-    } else if (lectureId === 'midterm-all') {
-      state.flashcardQuestions = QUESTIONS_DATA.filter(q => q.lectureId.startsWith('midterm-exam-'));
-    } else {
-      state.flashcardQuestions = QUESTIONS_DATA.filter(q => q.lectureId === lectureId);
-    }
+    state.flashcardQuestions = getQuestionsByScope(lectureId);
     state.flashcardIndex = 0;
     state.flashcardFlipped = false;
   }
@@ -1559,11 +1684,7 @@ const App = (function() {
 
     // Filter by lecture
     if (state.reviewLectureFilter !== 'all') {
-      if (state.reviewLectureFilter === 'midterm-all') {
-        filtered = filtered.filter(q => q.lectureId.startsWith('midterm-exam-'));
-      } else {
-        filtered = filtered.filter(q => q.lectureId === state.reviewLectureFilter);
-      }
+      filtered = getQuestionsByScope(state.reviewLectureFilter);
     }
 
     // Filter by search query
@@ -1601,11 +1722,16 @@ const App = (function() {
       const hasAnswer = q.hasVerifiedAnswer;
       const displayAnswer = q.correctAnswer || q.explanation || 'Unanswered in slides';
 
+      const sourcePill = q.sourceOrigin === 'pdf'
+        ? '<span class="pill-source pdf-orig">PDF Original</span>'
+        : (q.sourceOrigin === 'explanation' ? '<span class="pill-source from-exp">From Explanation</span>' : '');
+
       card.innerHTML = `
         <div class="review-card-top">
           <div style="display:flex; gap: 0.5rem; align-items:center; flex-wrap: wrap;">
             <span class="pill-lecture">${q.lectureTitle}</span>
             <span class="pill-slide">${q.slide}</span>
+            ${sourcePill}
             <span class="pill-type">${formatQuestionType(q.type)}</span>
           </div>
           <span style="font-size: 0.75rem; color: var(--text-muted);">ID: ${q.id}</span>
@@ -1736,6 +1862,8 @@ const App = (function() {
     startPracticeLecture,
     startPracticeMidterm,
     scrollToMidterms,
+    scrollToAfterMid,
+    switchRevisionTab,
     startPracticeMissed,
     retakeSingleQuestion,
     markQuestionResolved,
