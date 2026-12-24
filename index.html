@@ -24,7 +24,7 @@
           </svg>
         </div>
         <div class="logo-text">
-          <h1>English Prep <span class="logo-tag">SourceBased</span></h1>
+          <h1>English Prep <span class="logo-tag">Source-Based</span></h1>
           <p>Lecture Question &amp; Answer Bank</p>
         </div>
       </div>
@@ -32,7 +32,8 @@
       <nav>
         <ul class="nav-links">
           <li class="nav-item"><button class="active" data-view="home" onclick="App.navigateTo('home')">Home</button></li>
-          <li class="nav-item"><button onclick="App.scrollToAfterMid()">After Mid <span class="badge-new">NEW</span></button></li>
+          <li class="nav-item"><button onclick="App.scrollToVideo()">Video <span class="badge-new">NEW</span></button></li>
+          <li class="nav-item"><button onclick="App.scrollToAfterMid()">After Mid</button></li>
           <li class="nav-item"><button data-view="practice" onclick="App.navigateTo('practice')">Practice</button></li>
           <li class="nav-item"><button data-view="exam" onclick="App.navigateTo('exam')">Exam Mode</button></li>
           <li class="nav-item"><button data-view="flashcards" onclick="App.navigateTo('flashcards')">Flashcards</button></li>
@@ -135,10 +136,13 @@
         </div>
 
         <div class="hero-actions">
-          <button class="btn-primary" onclick="App.startPracticeLecture('after-mid-all')">
+          <button class="btn-primary" onclick="App.scrollToVideo()">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-            Practice After Mid Lectures
+            Watch Video Lesson
             <span class="badge-new" style="margin-left: 0.2rem;">NEW</span>
+          </button>
+          <button class="btn-secondary" onclick="App.startPracticeLecture('after-mid-all')">
+            Practice After Mid Lectures
           </button>
           <button class="btn-secondary" onclick="App.startPracticeAll()">
             Practice Revision
@@ -153,7 +157,79 @@
       </div>
 
       <!-- ==========================================
-           SECTION 1 (NEW): AFTER MID EXAM LECTURES
+           FEATURED VIDEO SECTION (NEW)
+           ========================================== -->
+      <section class="home-section-block featured-video-block" id="featuredVideoSection">
+        <div class="section-header-row" style="flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <div class="section-title-group">
+              <h2 dir="rtl">مراجعة المنهج كامل بكل التريكات</h2>
+              <span class="badge-new">NEW</span>
+            </div>
+            <p>Full explanation video — watch directly here with playback speed control and quick jump buttons.</p>
+          </div>
+          <div class="video-meta-badges">
+            <span class="video-meta-pill">HD Video</span>
+            <span class="video-meta-pill" id="videoDurationBadge" style="display: none;"></span>
+          </div>
+        </div>
+
+        <div class="video-showcase-frame">
+          <video
+            id="featuredLessonVideo"
+            class="featured-lesson-video"
+            src="english-whiteboard-v3-synced_web.mp4"
+            preload="metadata"
+            controls
+            playsinline
+          >
+            Your browser does not support HTML5 video playback.
+          </video>
+        </div>
+
+        <div class="video-controls-bar">
+          <div class="video-controls-left">
+            <button type="button" class="video-ctrl-btn primary" id="videoPlayPauseBtn" onclick="App.toggleVideoPlay()" title="Play / Pause">
+              <svg id="videoPlayIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              <span id="videoPlayLabel">Play</span>
+            </button>
+            <button type="button" class="video-ctrl-btn" onclick="App.skipVideo(-10)" title="Back 10 seconds">
+              -10s
+            </button>
+            <button type="button" class="video-ctrl-btn" onclick="App.skipVideo(10)" title="Forward 10 seconds">
+              +10s
+            </button>
+            <button type="button" class="video-ctrl-btn resume-btn" id="videoResumeBtn" onclick="App.resumeVideoPosition()" style="display: none;" title="Continue from last saved position">
+              Resume <span id="videoResumeTime">0:00</span>
+            </button>
+          </div>
+
+          <div class="video-controls-center">
+            <span class="speed-label">Speed</span>
+            <div class="speed-pills" id="videoSpeedPills" role="group" aria-label="Playback speed">
+              <button type="button" class="speed-pill" data-speed="0.75" onclick="App.setVideoSpeed(0.75)">0.75x</button>
+              <button type="button" class="speed-pill active" data-speed="1" onclick="App.setVideoSpeed(1)">1x</button>
+              <button type="button" class="speed-pill" data-speed="1.25" onclick="App.setVideoSpeed(1.25)">1.25x</button>
+              <button type="button" class="speed-pill" data-speed="1.5" onclick="App.setVideoSpeed(1.5)">1.5x</button>
+              <button type="button" class="speed-pill" data-speed="1.75" onclick="App.setVideoSpeed(1.75)">1.75x</button>
+              <button type="button" class="speed-pill" data-speed="2" onclick="App.setVideoSpeed(2)">2x</button>
+            </div>
+          </div>
+
+          <div class="video-controls-right">
+            <span class="video-time-readout" id="videoTimeReadout">0:00 / --:--</span>
+            <button type="button" class="video-ctrl-btn icon-only" id="videoPipBtn" onclick="App.toggleVideoPiP()" title="Picture in Picture">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><rect x="12" y="10" width="8" height="6" rx="1" fill="currentColor" opacity="0.35"></rect></svg>
+            </button>
+            <button type="button" class="video-ctrl-btn icon-only" onclick="App.toggleVideoFullscreen()" title="Fullscreen">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           SECTION 1: AFTER MID EXAM LECTURES
            ========================================== -->
       <section class="home-section-block after-mid-block" id="afterMidSection">
         <div class="section-header-row" style="flex-wrap: wrap; gap: 1rem;">

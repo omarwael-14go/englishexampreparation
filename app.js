@@ -10,6 +10,8 @@ const App = (function() {
   const STORAGE_KEY_EXAM_HISTORY = 'english_quiz_exam_history_v1';
   const STORAGE_KEY_THEME = 'english_quiz_theme_v1';
   const STORAGE_KEY_INSTANT_CHECK = 'english_quiz_instant_check_v1';
+  const STORAGE_KEY_VIDEO_SPEED = 'english_quiz_video_speed_v1';
+  const STORAGE_KEY_VIDEO_TIME = 'english_quiz_video_time_v1';
 
   // State
   let state = {
@@ -53,6 +55,7 @@ const App = (function() {
   function init() {
     initTheme();
     initInstantCheck();
+    initFeaturedVideo();
     loadProgress();
     bindKeyboardEvents();
     renderHomeStats();
@@ -63,6 +66,193 @@ const App = (function() {
     initPracticeQuestions('after-mid-all');
     initFlashcardQuestions('after-mid-all');
     renderQuickReview();
+  }
+
+  // ==========================================
+  // FEATURED VIDEO PLAYER (INLINE + SPEED CONTROL)
+  // ==========================================
+  function formatVideoTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return '0:00';
+    const total = Math.floor(sec);
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    const sPad = s < 10 ? '0' + s : '' + s;
+    if (h > 0) {
+      const mPad = m < 10 ? '0' + m : '' + m;
+      return `${h}:${mPad}:${sPad}`;
+    }
+    return `${m}:${sPad}`;
+  }
+
+  function initFeaturedVideo() {
+    const video = document.getElementById('featuredLessonVideo');
+    if (!video) return;
+
+    // Hide PiP button if browser doesn't support it
+    const pipBtn = document.getElementById('videoPipBtn');
+    if (pipBtn && !document.pictureInPictureEnabled) {
+      pipBtn.style.display = 'none';
+    }
+
+    // Restore saved speed
+    try {
+      const savedSpeed = parseFloat(localStorage.getItem(STORAGE_KEY_VIDEO_SPEED));
+      if (savedSpeed && [0.75, 1, 1.25, 1.5, 1.75, 2].includes(savedSpeed)) {
+        setVideoSpeed(savedSpeed, false);
+      }
+    } catch (e) {}
+
+    // Check saved resume position
+    try {
+      const savedTime = parseFloat(localStorage.getItem(STORAGE_KEY_VIDEO_TIME));
+      if (savedTime && savedTime > 10) {
+        const resumeBtn = document.getElementById('videoResumeBtn');
+        const resumeTime = document.getElementById('videoResumeTime');
+        if (resumeBtn && resumeTime) {
+          resumeTime.textContent = formatVideoTime(savedTime);
+          resumeBtn.style.display = 'inline-flex';
+        }
+      }
+    } catch (e) {}
+
+    const updateReadout = () => {
+      const readout = document.getElementById('videoTimeReadout');
+      if (readout) {
+        const dur = Number.isFinite(video.duration) ? formatVideoTime(video.duration) : '--:--';
+        readout.textContent = `${formatVideoTime(video.currentTime)} / ${dur}`;
+      }
+    };
+
+    const syncPlayButton = () => {
+      const icon = document.getElementById('videoPlayIcon');
+      const label = document.getElementById('videoPlayLabel');
+      if (!icon || !label) return;
+      if (video.paused) {
+        icon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"></polygon>';
+        label.textContent = 'Play';
+      } else {
+        icon.innerHTML = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
+        label.textContent = 'Pause';
+      }
+    };
+
+    video.addEventListener('loadedmetadata', () => {
+      updateReadout();
+      const badge = document.getElementById('videoDurationBadge');
+      if (badge && Number.isFinite(video.duration)) {
+        badge.textContent = `Duration: ${formatVideoTime(video.duration)}`;
+        badge.style.display = 'inline-flex';
+      }
+    });
+
+    let lastSavedAt = 0;
+    video.addEventListener('timeupdate', () => {
+      updateReadout();
+      if (Math.abs(video.currentTime - lastSavedAt) >= 5) {
+        lastSavedAt = video.currentTime;
+        try {
+          if (video.duration && video.currentTime >= video.duration - 5) {
+            localStorage.removeItem(STORAGE_KEY_VIDEO_TIME);
+          } else {
+            localStorage.setItem(STORAGE_KEY_VIDEO_TIME, String(video.currentTime));
+          }
+        } catch (e) {}
+      }
+    });
+
+    video.addEventListener('play', syncPlayButton);
+    video.addEventListener('pause', syncPlayButton);
+    video.addEventListener('ended', () => {
+      syncPlayButton();
+      try { localStorage.removeItem(STORAGE_KEY_VIDEO_TIME); } catch (e) {}
+      const resumeBtn = document.getElementById('videoResumeBtn');
+      if (resumeBtn) resumeBtn.style.display = 'none';
+    });
+
+    video.addEventListener('ratechange', () => {
+      updateSpeedPillsUI(video.playbackRate);
+    });
+  }
+
+  function updateSpeedPillsUI(rate) {
+    document.querySelectorAll('#videoSpeedPills .speed-pill').forEach(btn => {
+      const btnSpeed = parseFloat(btn.getAttribute('data-speed'));
+      btn.classList.toggle('active', Math.abs(btnSpeed - rate) < 0.01);
+    });
+  }
+
+  function scrollToVideo() {
+    navigateTo('home');
+    setTimeout(() => {
+      const el = document.getElementById('featuredVideoSection');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  }
+
+  function toggleVideoPlay() {
+    const video = document.getElementById('featuredLessonVideo');
+    if (!video) return;
+    if (video.paused) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }
+
+  function skipVideo(seconds) {
+    const video = document.getElementById('featuredLessonVideo');
+    if (!video) return;
+    const dur = Number.isFinite(video.duration) ? video.duration : Infinity;
+    video.currentTime = Math.max(0, Math.min(dur, video.currentTime + seconds));
+  }
+
+  function setVideoSpeed(rate, persist = true) {
+    const video = document.getElementById('featuredLessonVideo');
+    if (!video) return;
+    video.playbackRate = rate;
+    updateSpeedPillsUI(rate);
+    if (persist) {
+      try {
+        localStorage.setItem(STORAGE_KEY_VIDEO_SPEED, String(rate));
+      } catch (e) {}
+    }
+  }
+
+  function resumeVideoPosition() {
+    const video = document.getElementById('featuredLessonVideo');
+    const resumeBtn = document.getElementById('videoResumeBtn');
+    if (!video) return;
+    try {
+      const savedTime = parseFloat(localStorage.getItem(STORAGE_KEY_VIDEO_TIME));
+      if (savedTime && Number.isFinite(savedTime)) {
+        video.currentTime = savedTime;
+        video.play().catch(() => {});
+      }
+    } catch (e) {}
+    if (resumeBtn) resumeBtn.style.display = 'none';
+  }
+
+  function toggleVideoPiP() {
+    const video = document.getElementById('featuredLessonVideo');
+    if (!video || !document.pictureInPictureEnabled) return;
+    if (document.pictureInPictureElement) {
+      document.exitPictureInPicture().catch(() => {});
+    } else {
+      video.requestPictureInPicture().catch(() => {});
+    }
+  }
+
+  function toggleVideoFullscreen() {
+    const video = document.getElementById('featuredLessonVideo');
+    if (!video) return;
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    } else if (video.requestFullscreen) {
+      video.requestFullscreen().catch(() => {});
+    } else if (video.webkitEnterFullscreen) {
+      video.webkitEnterFullscreen();
+    }
   }
 
   // ==========================================
@@ -1910,6 +2100,13 @@ const App = (function() {
     init,
     toggleTheme,
     toggleInstantCheck,
+    scrollToVideo,
+    toggleVideoPlay,
+    skipVideo,
+    setVideoSpeed,
+    resumeVideoPosition,
+    toggleVideoPiP,
+    toggleVideoFullscreen,
     navigateTo,
     startPracticeAll,
     startPracticeLecture,
